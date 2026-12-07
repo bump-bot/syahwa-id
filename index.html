@@ -396,7 +396,7 @@ button.unit-kartu:hover{background:#fff}
     <button class="menu-item" data-v="celengan"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5H5a2 2 0 0 0 0 4h15v11H5a2 2 0 0 1-2-2V7"/><circle cx="16" cy="14" r="1.2"/></svg></span><span class="teks"><b>Celenganku</b><small>Tunai, aset &amp; emas</small></span><span class="panah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <button class="menu-item" data-v="emas"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19l3-7h8l3 7z"/><path d="M8 12l3-7h8l3 7h-6"/></svg></span><span class="teks"><b>Tabungan Emas</b><small>Emas, tujuan &amp; harga hari ini</small></span><span class="panah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <button class="menu-item" data-v="dana"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4"/></svg></span><span class="teks"><b>Alur Danaku</b><small>Dana masuk &amp; keluar</small></span><span class="panah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
-    <div class="menu-item nonaktif" aria-disabled="true"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="teks"><b>Rencana Masa Depan</b><small>Segera hadir</small></span></div>
+    <button class="menu-item" data-v="rencana"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="teks"><b>Rencana Masa Depan</b><small>Umrah, haji, sekolah, pensiun</small></span><span class="panah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
   </nav>
   <div class="label-menu">Pengaturan</div>
   <nav class="menu" aria-label="Pengaturan">
@@ -404,7 +404,7 @@ button.unit-kartu:hover{background:#fff}
     <a class="menu-item" id="link-emas" href="#" target="_blank" rel="noopener"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19l3-7h8l3 7z"/><path d="M8 12l3-7h8l3 7h-6"/></svg></span><span class="teks"><b>Spreadsheet emas</b><small>Data asli tabungan emas</small></span></a>
     <button class="menu-item" id="btn-keluar"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/></svg></span><span class="teks"><b>Keluar</b><small>Kunci aplikasi</small></span></button>
   </nav>
-  <p class="versi">Syahwa.id versi 07.12.2026-7</p>
+  <p class="versi">Syahwa.id versi 07.12.2026-9</p>
 </aside>
 <div class="tirai" id="tirai"></div>
 <div class="utama">
@@ -574,16 +574,16 @@ button.unit-kartu:hover{background:#fff}
         <label class="f">Nilai sekarang (Rp)<input name="nilai" type="number" min="0" step="any" inputmode="numeric" required></label>
         <label class="f">Tanggal<input name="tgl" type="date"></label>
         <label class="f">Catatan<input name="catatan"></label>
+        <label class="f">Untuk rencana<select name="rencana" id="cel-rencana"><option value="">Tidak untuk rencana tertentu</option></select></label>
         <label class="f">Catat juga di Alur Danaku?
           <select name="alur" id="cel-alur">
             <option value="">Tidak</option>
-            <option value="masuk">Ya, sebagai pemasukan</option>
             <option value="tabung">Ya, sebagai setoran tabungan</option>
           </select>
         </label>
-        <label class="f" id="cel-kat-w" hidden>Jenis pemasukan<select name="kategoriAlur" id="cel-kat"></select></label>
         <label class="f" id="cel-jml-w" hidden>Jumlah dicatat di Alur Danaku (Rp)<input name="jumlahAlur" id="cel-jml" type="number" min="0" step="any" inputmode="numeric"></label>
         <p class="lebar redup kecil" id="cel-alur-ket" hidden></p>
+        <p class="lebar redup kecil">Gaji, keuntungan usaha, dan pemasukan lain dicatat di Alur Danaku, bukan di sini. Celenganku hanya mencatat uang yang disimpan.</p>
         <button class="tombol">Simpan simpanan</button>
         <button type="button" class="tombol kedua" id="btn-batal-cel" hidden>Batal ubah</button>
       </form>
@@ -620,6 +620,31 @@ button.unit-kartu:hover{background:#fff}
     <div id="daftar-emas"></div>
   </section>
 
+  <!-- ================= RENCANA MASA DEPAN ================= -->
+  <section id="v-rencana" hidden>
+    <div class="hero kecil">
+      <div class="gelembung" data-n="6" aria-hidden="true"></div>
+      <div class="hero-baris">
+        <div><p class="eyebrow">Tujuan keluarga</p><h1>Rencana Masa Depan</h1><p class="hero-sub">Berapa yang sudah terkumpul, dan berapa yang perlu disisihkan tiap bulan.</p></div>
+      </div>
+    </div>
+    <div id="isi-rencana" class="tumpuk"><p class="memuat">Memuat…</p></div>
+    <h2 class="judul-seksi" id="judul-f-ren">Tambah rencana</h2>
+    <div class="kartu">
+      <form class="isian" id="f-ren">
+        <input type="hidden" name="id">
+        <label class="f">Nama rencana<input name="nama" list="dl-tujuan-emas" placeholder="mis. Umrah, Pendidikan Anak" required></label>
+        <label class="f">Target (Rp)<input name="target" type="number" min="0" step="any" inputmode="numeric" required></label>
+        <label class="f">Tenggat<input name="tenggat" type="date"></label>
+        <label class="f">Catatan<input name="catatan" placeholder="mis. Berangkat berdua"></label>
+        <p class="lebar redup kecil">Pakai nama yang sama dengan tujuan di aplikasi emas, supaya emas untuk tujuan itu ikut terhitung. Isi tenggat supaya kebutuhan per bulan bisa dihitung.</p>
+        <button class="tombol">Simpan rencana</button>
+        <button type="button" class="tombol kedua" id="btn-batal-ren" hidden>Batal ubah</button>
+      </form>
+      <datalist id="dl-tujuan-emas"></datalist>
+    </div>
+  </section>
+
   <!-- ================= ALUR DANAKU ================= -->
   <section id="v-dana" hidden>
     <div class="hero kecil">
@@ -634,6 +659,24 @@ button.unit-kartu:hover{background:#fff}
 </main>
 </div>
 </div>
+
+<dialog id="dlg-setor" aria-labelledby="setor-judul">
+  <form class="dialog-isi" id="f-setor">
+    <h2 id="setor-judul">Tambah tabungan</h2>
+    <p class="redup" id="setor-info"></p>
+    <label class="f">Jumlah (Rp)<input name="nilai" type="number" min="1" step="any" inputmode="numeric" required></label>
+    <label class="f">Disimpan sebagai
+      <select name="jenis"><option>Tabungan Bank</option><option>Uang Tunai</option><option>Lainnya</option></select>
+    </label>
+    <label class="f">Disimpan di<input name="lokasi" placeholder="mis. BSI, celengan rumah"></label>
+    <label class="f">Tanggal<input name="tgl" type="date" required></label>
+    <label class="f" style="flex-direction:row;align-items:center;gap:10px;color:var(--teks)"><input type="checkbox" name="catat" checked style="width:22px;height:22px;min-height:0"> Catat juga sebagai Setor Tabungan di Alur Danaku</label>
+    <div class="dialog-aksi">
+      <button class="tombol">Simpan</button>
+      <button class="tombol kedua" type="button" id="btn-setor-batal">Batal</button>
+    </div>
+  </form>
+</dialog>
 
 <dialog id="dlg-jual" aria-labelledby="jual-judul">
   <form class="dialog-isi" id="f-jual">
@@ -774,7 +817,7 @@ function muatPeriode(k) {
 
 /* ================= NAVIGASI ================= */
 let INIT = null, tampilan = 'beranda', subKasir = 'dash', unit = 'Semua';
-const JUDUL = { beranda: 'Beranda', kasir: 'Kasir Dapoer Abata', celengan: 'Celenganku', emas: 'Tabungan Emas', dana: 'Alur Danaku' };
+const JUDUL = { beranda: 'Beranda', kasir: 'Kasir Dapoer Abata', celengan: 'Celenganku', emas: 'Tabungan Emas', rencana: 'Rencana Masa Depan', dana: 'Alur Danaku' };
 function gelembung(n) {
   let h = '<div class="gelembung" aria-hidden="true">';
   for (let i = 0; i < n; i++) {
@@ -792,7 +835,7 @@ function tandaiMenu() {
 }
 function tampilkan(v) {
   tampilan = v;
-  ['beranda','kasir','celengan','emas','dana'].forEach(x => $('#v-' + x).hidden = x !== v);
+  ['beranda','kasir','celengan','emas','rencana','dana'].forEach(x => $('#v-' + x).hidden = x !== v);
 }
 function tutupMenu() { $('#samping').classList.remove('buka'); $('#tirai').classList.remove('buka'); }
 function buka(v) {
@@ -814,6 +857,7 @@ function muatUlang() {
   if (tampilan === 'kasir') muatKasir();
   if (tampilan === 'celengan') muatCelengan();
   if (tampilan === 'emas') muatEmas();
+  if (tampilan === 'rencana') muatRencana();
   if (tampilan === 'dana') muatDana();
 }
 
@@ -881,9 +925,14 @@ async function muatBeranda() {
       stat('Porsi tidak laku', num(k.tidakLaku), '', 'emas') +
       stat('Pengeluaran terbesar', d.top ? esc(d.top.nama) : '–', d.top ? rp(d.top.nilai) : '') +
     '</div>' +
-    '<h2 class="judul-seksi">Segera hadir</h2>' +
-    '<div class="kartu segera unit-kartu"><div class="atas"><span class="ikon-bulat">' + ik('rencana', 20) + '</span>' +
-      '<div><h3>Rencana Masa Depan</h3><span class="redup kecil">Target tabungan untuk sekolah anak, umrah, atau pensiun akan tampil di sini.</span></div></div></div>' +
+    '<h2 class="judul-seksi">Rencana masa depan</h2>' +
+    (h.rencana && h.rencana.list.length
+      ? '<div class="dua-kolom">' + h.rencana.list.map(x => '<button class="kartu unit-kartu" data-ke="rencana"><div class="atas"><span class="ikon-bulat">' + ik('rencana', 20) + '</span>' +
+          '<div style="flex:1;min-width:0"><h3>' + esc(x.nama) + '</h3><span class="redup kecil">' + rp(x.terkumpul) + ' dari ' + rp(x.target) + '</span></div><b>' + x.persen.toFixed(0) + '%</b></div>' +
+          '<div class="trek' + (x.persen >= 100 ? ' puncak' : '') + '"><div style="width:' + Math.min(100, x.persen).toFixed(1) + '%"></div></div>' +
+          '<span class="redup kecil">' + (x.persen >= 100 ? 'Sudah tercapai' : x.perBulan !== null ? 'Sisihkan ' + rp(x.perBulan) + ' per bulan' : 'Isi tenggat untuk melihat kebutuhan per bulan') + '</span></button>').join('') + '</div>'
+      : '<button class="kartu unit-kartu" data-ke="rencana"><div class="atas"><span class="ikon-bulat">' + ik('rencana', 20) + '</span>' +
+          '<div><h3>Buat rencana pertama</h3><span class="redup kecil">Umrah, haji, sekolah anak, atau pensiun: lihat berapa yang perlu disisihkan tiap bulan.</span></div></div></button>') +
     (e.ok ? '' : '<p class="redup kecil" style="margin-top:12px">Data emas belum terbaca: ' + esc(e.error || '') + '</p>');
 
   $$('#hero-beranda [data-ke], #isi-beranda [data-ke]').forEach(b => b.addEventListener('click', () => buka(b.dataset.ke)));
@@ -1385,13 +1434,14 @@ async function muatCelengan(segar) {
     '</div>' +
     '<div class="tumpuk"><h2>Daftar simpanan</h2>' + tabel(
       [{t:'Jenis'},{t:'Nama'},{t:'Disimpan di'},{t:'Nilai',n:1},{t:'Per tanggal'},{t:''},{t:''}],
-      c.items.map((x, i) => [esc(x.jenis), esc(x.nama) + (x.catatan ? '<div class="redup kecil">' + esc(x.catatan) + '</div>' : ''), esc(x.lokasi), rp(x.nilai), tglIndo(x.tgl),
+      c.items.map((x, i) => [esc(x.jenis), esc(x.nama) + (x.rencana ? ' <span class="lencana">Rencana: ' + esc(x.rencana) + '</span>' : '') + (x.catatan ? '<div class="redup kecil">' + esc(x.catatan) + '</div>' : ''), esc(x.lokasi), rp(x.nilai), tglIndo(x.tgl),
         '<button class="tombol kedua kecil" data-ubah="' + i + '">Ubah nilai</button>', tombolHapus('C_Celengan', x.id, x.nama)]),
       'Belum ada simpanan. Tambahkan di bawah.') + '</div>';
   $('#ke-emas').addEventListener('click', () => buka('emas'));
   $$('#isi-celengan [data-ubah]').forEach(b => b.addEventListener('click', () => {
     const x = CEL.items[+b.dataset.ubah], f = $('#f-cel');
     f.elements.id.value = x.id; f.elements.jenis.value = x.jenis; f.elements.nama.value = x.nama; f.elements.lokasi.value = x.lokasi;
+    f.elements.rencana.value = x.rencana || '';
     f.elements.nilai.value = x.nilai; f.elements.tgl.value = INIT.today; f.elements.catatan.value = x.catatan;
     f.dataset.nilaiLama = x.nilai; aturAlurCel(true);
     $('#judul-f-cel').textContent = 'Ubah simpanan: ' + x.nama; $('#btn-batal-cel').hidden = false;
@@ -1402,27 +1452,21 @@ function resetFormCel() { $('#f-cel').reset(); $('#f-cel').elements.id.value = '
 /* Catat juga di Alur Danaku: tampilkan kolom yang perlu dan isi jumlahnya otomatis */
 function aturAlurCel(isiUlang) {
   const f = $('#f-cel'), mode = f.elements.alur.value;
-  $('#cel-kat-w').hidden = mode !== 'masuk';
   $('#cel-jml-w').hidden = !mode;
   $('#cel-alur-ket').hidden = !mode;
-  const kat = (CEL && CEL.katMasuk && CEL.katMasuk.length) ? CEL.katMasuk : ['Gaji', 'Pemasukan Lain'];
-  if (!$('#cel-kat').options.length || isiUlang) {
-    const lama = $('#cel-kat').value;
-    $('#cel-kat').innerHTML = kat.map(k => '<option>' + esc(k) + '</option>').join('');
-    if (lama && kat.indexOf(lama) >= 0) $('#cel-kat').value = lama;
+  if (isiUlang) {
+    const sel = $('#cel-rencana'), lama = sel.value, daftar = (CEL && CEL.rencanaList) || [];
+    sel.innerHTML = '<option value="">Tidak untuk rencana tertentu</option>' + daftar.map(n => '<option>' + esc(n) + '</option>').join('');
+    if (lama && daftar.indexOf(lama) >= 0) sel.value = lama;
   }
   const baru = +f.elements.nilai.value || 0, lama = +f.dataset.nilaiLama || 0;
   const usul = f.dataset.nilaiLama ? Math.max(0, baru - lama) : baru;
   if (!$('#cel-jml').dataset.manual) $('#cel-jml').value = usul || '';
-  const usaha = /keuntungan|laba|usaha|catering|kebuli|abata|kasir|jualan|penjualan|dagang/i.test(f.elements.nama.value + ' ' + (f.elements.catatan.value || ''));
-  $('#cel-alur-ket').textContent = mode === 'masuk'
-    ? (usaha ? 'Perhatian: kalau ini keuntungan usaha, jangan pilih pemasukan. Keuntungan sudah masuk otomatis dari Kasir, jadi akan terhitung dua kali. Pilih "sebagai setoran tabungan" saja.' : 'Akan tercatat sebagai dana MASUK di Alur Danaku.')
-    : mode === 'tabung' ? 'Akan tercatat sebagai dana KELUAR jenis "Setor Tabungan": uang pindah dari dompet ke tabungan.' : '';
+  $('#cel-alur-ket').textContent = mode === 'tabung' ? 'Akan tercatat sebagai dana KELUAR jenis "Setor Tabungan": uang pindah dari dompet ke tabungan.' : '';
   if (f.dataset.nilaiLama && mode) $('#cel-alur-ket').textContent += ' Saat mengubah nilai, jumlahnya otomatis selisih kenaikannya; boleh diganti.';
 }
 $('#cel-alur').addEventListener('change', () => aturAlurCel(false));
 $('#f-cel').elements.nilai.addEventListener('input', () => aturAlurCel(false));
-$('#f-cel').elements.nama.addEventListener('input', () => aturAlurCel(false));
 $('#cel-jml').addEventListener('input', () => { $('#cel-jml').dataset.manual = '1'; });
 $('#f-cel').addEventListener('reset', () => { $('#cel-jml').dataset.manual = ''; });
 pasangForm('#f-cel', 'saveCelengan', () => { resetFormCel(); muatCelengan(); });
@@ -1510,6 +1554,112 @@ function hitungTotalEmas() {
 $('#f-emas').addEventListener('input', hitungTotalEmas);
 pasangForm('#f-emas', 'saveEmasBeli', () => { hitungTotalEmas(); muatEmas(); });
 
+/* ================= RENCANA MASA DEPAN ================= */
+let REN = null;
+function bulanIndo(s) { if (!s) return ''; const [y, m] = s.split('-'); return BULAN[+m - 1] + ' ' + y; }
+async function muatRencana() {
+  const box = $('#isi-rencana');
+  box.innerHTML = '<p class="memuat">Memuat rencana…</p>';
+  let r;
+  try { r = await panggil('getRencana'); } catch (_) { box.innerHTML = '<p class="negatif">Rencana belum bisa dimuat.</p>'; return; }
+  REN = r;
+  $('#dl-tujuan-emas').innerHTML = r.usulan.map(u => '<option value="' + esc(u.nama) + '">').join('');
+  const kurangTotal = Math.max(0, r.totalTarget - r.totalTerkumpul);
+  const kartu = r.list.map((x, i) => {
+    const selesai = x.persen >= 100;
+    const rinci = [];
+    if (x.gram) rinci.push('Emas ' + num(x.gram) + ' gram (' + x.keping + ' keping) ' + rp(x.nilaiEmas));
+    if (x.nilaiSimpanan) rinci.push('Celenganku ' + rp(x.nilaiSimpanan));
+    let langkah;
+    if (selesai) langkah = '<div class="peta-cek" style="background:var(--hijau-muda);border-color:#C3DCD1;color:var(--hijau)"><b>Alhamdulillah, target sudah tercapai.</b></div>';
+    else if (x.lewat) langkah = '<div class="peta-cek"><span><b>Tenggat sudah lewat.</b> Masih kurang ' + rp(x.kurang) + '. Perbarui tenggatnya supaya kebutuhan per bulan dihitung ulang.</span></div>';
+    else if (x.perBulan !== null) langkah = '<div class="peta-total" style="padding:12px 14px"><span>Sisihkan per bulan, ' + x.bulan + ' bulan lagi</span><b style="font-size:20px">' + rp(x.perBulan) + '</b></div>' +
+      (x.gramPerBulan ? '<span class="redup kecil">Setara sekitar ' + x.gramPerBulan.toFixed(2).replace('.', ',') + ' gram emas per bulan pada harga hari ini.</span>' : '');
+    else langkah = '<span class="redup kecil">Isi tenggat supaya kebutuhan per bulan bisa dihitung.</span>';
+    return '<div class="kartu unit-kartu"><div class="atas"><span class="ikon-bulat">' + ik('rencana', 20) + '</span>' +
+      '<div style="flex:1;min-width:0"><h3>' + esc(x.nama) + '</h3><span class="redup kecil">' + (x.tenggat ? 'Tenggat ' + bulanIndo(x.tenggat) : 'Tanpa tenggat') + (x.catatan ? ', ' + esc(x.catatan) : '') + '</span></div>' +
+      '<b style="font-size:20px">' + x.persen.toFixed(0) + '%</b></div>' +
+      '<div class="trek' + (selesai ? ' puncak' : '') + '"><div style="width:' + Math.min(100, x.persen).toFixed(1) + '%"></div></div>' +
+      '<div class="kat-atas" style="margin:0"><span>Terkumpul <b>' + rp(x.terkumpul) + '</b></span><span class="redup">dari ' + rp(x.target) + '</span></div>' +
+      '<span class="redup kecil">' + (rinci.length ? rinci.join(', ') : 'Belum ada emas atau simpanan untuk rencana ini.') + '</span>' +
+      langkah +
+      '<div class="aksi-baris" style="justify-content:flex-start">' +
+        '<button class="tombol kecil" data-setor="' + i + '">Tambah tabungan</button>' +
+        (x.adaDiEmas ? '<button class="tombol emas kecil" data-beli-emas="' + i + '">Beli emas untuk ini</button>' : '') +
+        '<button class="tombol kedua kecil" data-ubah-ren="' + i + '">Ubah</button>' + tombolHapus('R_Rencana', x.id, x.nama) + '</div></div>';
+  }).join('');
+  const usulan = r.usulan.filter(u => u.gram > 0);
+  box.innerHTML =
+    '<div class="stat-grid">' +
+      stat('Terkumpul untuk semua rencana', rp(r.totalTerkumpul), 'Dari target ' + rp(r.totalTarget), 'utama') +
+      stat('Masih kurang', rp(kurangTotal)) +
+      stat('Perlu disisihkan per bulan', rp(r.perBulan), 'Semua rencana yang punya tenggat', 'emas') +
+      stat('Rata-rata menabung', rp(r.rataNabung) + '/bln', '3 bulan terakhir: setor tabungan dan beli emas') +
+    '</div>' +
+    (r.perBulan > 0 && r.rataNabung < r.perBulan
+      ? '<div class="saran-item waspada"><span class="tanda" aria-hidden="true">!</span><div><b>Kebutuhan per bulan lebih besar dari kebiasaan menabung</b>Selisihnya ' + rp(r.perBulan - r.rataNabung) + ' per bulan. Tambah setoran, atau mundurkan tenggat rencana yang paling tidak mendesak.</div></div>'
+      : r.perBulan > 0 ? '<div class="saran-item baik"><span class="tanda" aria-hidden="true">✓</span><div><b>Kebiasaan menabung sudah cukup</b>Rata-rata menabung Anda sudah menutup kebutuhan semua rencana. Pertahankan.</div></div>' : '') +
+    (usulan.length ? '<div class="kartu tumpuk"><h2>Emas yang sudah punya tujuan</h2><p class="redup kecil">Tujuan ini sudah ada emasnya di aplikasi emas, tapi belum dijadikan rencana.</p><div class="aksi-baris" style="justify-content:flex-start">' +
+      usulan.map((u, i) => '<button class="chip" data-usul="' + i + '">' + esc(u.nama) + ', ' + num(u.gram) + ' gr</button>').join('') + '</div></div>' : '') +
+    (kartu ? '<div class="dua-kolom">' + kartu + '</div>' : '<p class="redup">Belum ada rencana. Tambahkan di bawah, misalnya Umrah atau Pendidikan Anak.</p>') +
+    (r.emasError ? '<p class="redup kecil">Data emas belum terbaca: ' + esc(r.emasError) + '</p>' : '');
+
+  $$('#isi-rencana [data-usul]').forEach(b => b.addEventListener('click', () => {
+    const u = usulan[+b.dataset.usul], f = $('#f-ren');
+    resetFormRen(); f.elements.nama.value = u.nama; f.elements.target.value = u.target || '';
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.elements.tenggat.focus();
+  }));
+  $$('#isi-rencana [data-ubah-ren]').forEach(b => b.addEventListener('click', () => {
+    const x = REN.list[+b.dataset.ubahRen], f = $('#f-ren');
+    f.elements.id.value = x.id; f.elements.nama.value = x.nama; f.elements.target.value = x.target; f.elements.tenggat.value = x.tenggat || ''; f.elements.catatan.value = x.catatan || '';
+    $('#judul-f-ren').textContent = 'Ubah rencana: ' + x.nama; $('#btn-batal-ren').hidden = false;
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  $$('#isi-rencana [data-setor]').forEach(b => b.addEventListener('click', () => bukaSetor(REN.list[+b.dataset.setor])));
+  $$('#isi-rencana [data-beli-emas]').forEach(b => b.addEventListener('click', async () => {
+    const x = REN.list[+b.dataset.beliEmas];
+    buka('emas');
+    const t0 = Date.now();
+    const tunggu = setInterval(() => {
+      const sel = $('#emas-tujuan');
+      if ([...sel.options].some(o => o.value === x.nama || o.text === x.nama)) { sel.value = x.nama; clearInterval(tunggu); $('#f-emas').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      else if (Date.now() - t0 > 15000) clearInterval(tunggu);
+    }, 300);
+  }));
+}
+function resetFormRen() {
+  const f = $('#f-ren'); f.reset(); f.elements.id.value = '';
+  $('#judul-f-ren').textContent = 'Tambah rencana'; $('#btn-batal-ren').hidden = true;
+}
+pasangForm('#f-ren', 'saveRencana', () => { resetFormRen(); muatRencana(); });
+$('#btn-batal-ren').addEventListener('click', resetFormRen);
+$('#f-ren').elements.nama.addEventListener('change', e => {
+  const u = REN && REN.usulan.find(x => x.nama === e.target.value);
+  if (u && u.target && !$('#f-ren').elements.target.value) $('#f-ren').elements.target.value = u.target;
+});
+let SETOR = null;
+function bukaSetor(x) {
+  SETOR = x;
+  const f = $('#f-setor'); f.reset();
+  f.elements.tgl.value = INIT.today;
+  if (x.perBulan) f.elements.nilai.value = Math.ceil(x.perBulan / 1000) * 1000;
+  $('#setor-judul').textContent = 'Tambah tabungan: ' + x.nama;
+  $('#setor-info').textContent = 'Tersimpan di Celenganku dan langsung dihitung ke rencana ' + x.nama + '.';
+  $('#dlg-setor').showModal();
+}
+$('#btn-setor-batal').addEventListener('click', () => $('#dlg-setor').close());
+$('#f-setor').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target, btn = f.querySelector('button:not([type="button"])');
+  btn.disabled = true;
+  try {
+    const nilai = f.elements.nilai.value;
+    await panggil('saveCelengan', { jenis: f.elements.jenis.value, nama: 'Tabungan ' + SETOR.nama, lokasi: f.elements.lokasi.value, nilai: nilai,
+      tgl: f.elements.tgl.value, rencana: SETOR.nama, alur: f.elements.catat.checked ? 'tabung' : '', jumlahAlur: nilai });
+    $('#dlg-setor').close(); toast('Tabungan untuk ' + SETOR.nama + ' tersimpan.'); muatRencana();
+  } finally { btn.disabled = false; }
+});
+
 /* ================= ALUR DANAKU ================= */
 let DANA = null;
 /* Peta sumber dana: setiap nominal masuk beserta asalnya */
@@ -1525,7 +1675,8 @@ function petaMasukHTML(d) {
       (d.labaUsaha < 0 ? '<p class="peta-catatan">Usaha sedang rugi di periode ini, jadi tidak ditambahkan ke dana masuk.</p>' : '') + '</div>';
   }
   p.manual.forEach(m => {
-    h += '<div class="peta-grup"><div class="peta-kepala"><b>' + esc(m.jenis) + '</b><span class="lencana abu">Dicatat di Alur Danaku</span></div>' +
+    const oto = m.rincian.every(x => x.otomatis === 'emas');
+    h += '<div class="peta-grup"><div class="peta-kepala"><b>' + esc(m.jenis) + '</b>' + (oto ? '<span class="lencana emas">Otomatis dari aplikasi emas</span>' : '<span class="lencana abu">Dicatat di Alur Danaku</span>') + '</div>' +
       m.rincian.map(x => '<div class="peta-baris"><span class="nama">' + esc(x.ket || m.jenis) + (x.keCelengan ? ' <span class="lencana emas">Ada di Celenganku</span>' : '') + '</span>' +
         '<span class="nilai">' + rp(x.jumlah) + '</span><span class="rinci">' + tglIndo(x.tgl) + '</span>' + bar(x.jumlah) +
         (x.miripUsaha ? '<div class="peta-cek"><span><b>Mungkin terhitung dua kali.</b> Keuntungan usaha sudah masuk otomatis dari Kasir di atas.</span>' +
@@ -1568,7 +1719,7 @@ async function muatDana() {
       stat('Sisa dana', rp(d.sisa), 'Dana masuk dikurangi dana keluar', 'utama', d.sisa < 0 ? 'negatif' : '') +
       stat('Dana masuk', rp(d.masuk), 'Gaji dan pemasukan lain ' + rp(d.masukManual)) +
       stat('Keuntungan usaha', rp(d.labaUsaha), 'Otomatis dari Kasir, semua unit', 'emas', d.labaUsaha < 0 ? 'negatif' : '') +
-      stat('Dana keluar', rp(d.keluar)) +
+      stat('Dana keluar', rp(d.keluar), d.beliEmas ? 'Termasuk beli emas ' + rp(d.beliEmas) : '') +
     '</div>' +
     '<h2 class="judul-seksi">Peta sumber dana</h2>' +
     '<div class="dua-kolom">' + petaMasukHTML(d) + hartaHTML(d) + '</div>' +
@@ -1597,8 +1748,12 @@ async function muatDana() {
     (d.perAnak.length ? '<div class="kartu tumpuk"><h2>Biaya sekolah per anak</h2><div class="stat-grid">' + d.perAnak.map(a => stat(esc(a.nama), rp(a.nilai))).join('') + '</div></div>' : '') +
     '<div class="tumpuk"><h2>Riwayat</h2>' + tabel(
       [{t:'Tanggal'},{t:'Tipe'},{t:'Jenis'},{t:'Keterangan'},{t:'Jumlah',n:1},{t:''}],
-      d.transaksi.map(x => [tglIndo(x.tgl), esc(x.tipe), esc(x.kategori) + (x.anak ? '<div class="redup kecil">' + esc(x.anak) + '</div>' : ''), esc(x.ket),
-        '<span class="' + (x.tipe === 'Keluar' ? 'negatif' : '') + '">' + (x.tipe === 'Keluar' ? '-' : '+') + rp(x.jumlah) + '</span>', tombolHapus('D_Transaksi', x.id, x.kategori)])) + '</div>' +
+      d.transaksi.map(x => [tglIndo(x.tgl), esc(x.tipe), esc(x.kategori) + (x.anak ? '<div class="redup kecil">' + esc(x.anak) + '</div>' : ''),
+        esc(x.ket) + (x.otomatis === 'emas' ? ' <span class="lencana emas">Otomatis dari aplikasi emas</span>' : ''),
+        '<span class="' + (x.tipe === 'Keluar' ? 'negatif' : '') + '">' + (x.tipe === 'Keluar' ? '-' : '+') + rp(x.jumlah) + '</span>',
+        x.otomatis === 'emas' ? '<button class="tombol kedua kecil" data-ke-emas="1">Ubah di Tabungan Emas</button>' : tombolHapus('D_Transaksi', x.id, x.kategori)])) +
+      '<p class="redup kecil" style="margin-top:8px">Pembelian dan penjualan emas tercatat otomatis dari aplikasi Tabungan Emas. Tidak perlu dicatat lagi di sini, dan jangan dicatat ulang sebagai Setor Tabungan.' +
+        (d.emasError ? ' <span class="negatif">Data emas belum terbaca: ' + esc(d.emasError) + '</span>' : '') + '</p></div>' +
     '<div class="dua-kolom">' +
       '<div class="kartu tumpuk"><h2>Tambah jenis pengeluaran atau pemasukan</h2><form class="isian" id="f-kat">' +
         '<label class="f">Nama jenis<input name="nama" placeholder="mis. Air PDAM, Arisan" required></label>' +
@@ -1609,6 +1764,7 @@ async function muatDana() {
         '<form class="isian" id="f-anak"><label class="f">Nama anak<input name="nama" required></label><label class="f">Sekolah<input name="sekolah"></label><label class="f">Kelas<input name="kelas"></label><button class="tombol kedua">Tambah anak</button></form></div>' +
     '</div>';
 
+  $$('#isi-dana [data-ke-emas]').forEach(b => b.addEventListener('click', () => buka('emas')));
   $$('#isi-dana [data-hapus-dobel]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('Hapus catatan ' + rp(+b.dataset.jumlah) + ' ini dari Alur Danaku?\n\nKeuntungan usaha tetap terhitung otomatis dari Kasir, dan simpanan di Celenganku tidak berubah.')) return;
     b.disabled = true; b.textContent = 'Menghapus…';
