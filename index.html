@@ -342,6 +342,37 @@ dialog::backdrop{background:rgba(6,40,30,.6);backdrop-filter:blur(3px)}
 button.unit-kartu{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
 button.unit-kartu:hover{background:#fff}
 .ikon svg,.k-label svg,.ikon-bulat svg{display:block}
+
+/* ===== PANDUAN (dibuat oleh pasang_panduan.py) ===== */
+.pd-cari{width:100%;margin:0 0 14px}
+.pd-toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.pd-toc-item{text-align:left;font:inherit;font-weight:600;font-size:14px;color:var(--hijau-gelap);background:var(--hijau-muda);border:1px solid transparent;border-radius:var(--r-kecil);padding:10px 12px;cursor:pointer}
+.pd-toc-item[hidden]{display:none}
+.pd-toc-item:hover{border-color:var(--hijau)}
+.pd-bab{scroll-margin-top:84px;line-height:1.6;font-size:15px}
+.pd-bab h2{font-size:21px;margin:0 0 10px;color:var(--hijau-gelap)}
+.pd-bab h3{font-size:16.5px;margin:22px 0 6px;color:var(--teks)}
+.pd-bab p{margin:0 0 10px}
+.pd-bab ol,.pd-bab ul{margin:0 0 12px;padding-left:22px}
+.pd-bab li{margin:3px 0}
+.pd-bab .tabel-wadah{margin:6px 0 14px;box-shadow:none}
+.pd-bab table{font-size:13.5px}
+.pd-bab th,.pd-bab td{vertical-align:top}
+.pd-bab code{background:var(--hijau-muda);padding:1px 5px;border-radius:6px;font-size:13px}
+.pd-gambar{margin:8px 0 18px}
+.pd-gambar img{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--garis);background:var(--dasar)}
+.pd-gambar.sempit img{max-width:340px;margin:0 auto}
+.pd-gambar figcaption,.pd-ket{font-size:13px;color:var(--redup);margin-top:6px;font-style:italic}
+.pd-atas{margin-top:8px}
+.pd-alur{display:flex;flex-direction:column;align-items:stretch;max-width:420px;margin:10px 0 4px}
+.pd-langkah{border:1.5px solid var(--garis);border-radius:var(--r-kecil);padding:10px 14px;background:#fff;display:flex;flex-direction:column}
+.pd-langkah b{font-size:14.5px}
+.pd-langkah span{font-size:13px;color:var(--redup)}
+.pd-langkah.utama{border:2px solid var(--hijau);background:var(--hijau-muda)}
+.pd-langkah.utama span{color:var(--teks)}
+.pd-alur>i{display:flex;align-items:center;gap:8px;height:26px;margin-left:24px;border-left:2px solid var(--garis);padding-left:10px;font-style:normal}
+.pd-alur>i em{font-size:12.5px;color:var(--redup)}
+.pd-kosong{display:none}
 </style>
 </head>
 <body>
@@ -398,6 +429,7 @@ button.unit-kartu:hover{background:#fff}
     <button class="menu-item" data-v="emas"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19l3-7h8l3 7z"/><path d="M8 12l3-7h8l3 7h-6"/></svg></span><span class="teks"><b>Tabungan Emas</b><small>Emas, tujuan &amp; harga hari ini</small></span><span class="panah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <button class="menu-item" data-v="dana"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4"/></svg></span><span class="teks"><b>Alur Danaku</b><small>Dana masuk &amp; keluar</small></span><span class="panah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
     <button class="menu-item" data-v="rencana"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="teks"><b>Rencana Masa Depan</b><small>Umrah, haji, sekolah, pensiun</small></span><span class="panah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+    <button class="menu-item" data-v="panduan"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg></span><span class="teks"><b>Panduan</b><small>Cara memakai aplikasi</small></span><span class="panah"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
   </nav>
   <div class="label-menu">Pengaturan</div>
   <nav class="menu" aria-label="Pengaturan">
@@ -405,7 +437,7 @@ button.unit-kartu:hover{background:#fff}
     <a class="menu-item" id="link-emas" href="#" target="_blank" rel="noopener"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19l3-7h8l3 7z"/><path d="M8 12l3-7h8l3 7h-6"/></svg></span><span class="teks"><b>Spreadsheet emas</b><small>Data asli tabungan emas</small></span></a>
     <button class="menu-item" id="btn-keluar"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/></svg></span><span class="teks"><b>Keluar</b><small>Kunci aplikasi</small></span></button>
   </nav>
-  <p class="versi">Syahwa.id versi 07.12.2026-10</p>
+  <p class="versi">Syahwa.id versi 08.12.2026-11</p>
 </aside>
 <div class="tirai" id="tirai"></div>
 <div class="utama">
@@ -647,6 +679,257 @@ button.unit-kartu:hover{background:#fff}
     <div id="daftar-emas"></div>
   </section>
 
+  <!-- ================= PANDUAN ================= -->
+  <section id="v-panduan" hidden>
+    <div class="hero kecil">
+      <div class="gelembung" data-n="6" aria-hidden="true"></div>
+      <div class="hero-baris">
+        <div><p class="eyebrow">Buku panduan</p><h1>Panduan Syahwa.id</h1><p class="hero-sub">Cara memakai setiap menu, langkah demi langkah, lengkap dengan gambar.</p></div>
+      </div>
+    </div>
+    <div class="kartu pd-bab" id="pd-daftar"><h2>Daftar isi</h2><label class="f pd-cari">Cari di panduan<input id="pd-cari" type="search" placeholder="mis. samakan saldo, DP, struk"></label><p class="redup kecil" id="pd-info" aria-live="polite"></p><p class="redup kecil">Ketuk gambar untuk membukanya dalam ukuran besar.</p><div class="pd-toc"><button type="button" class="pd-toc-item" data-pd="pd-1">1. Mengenal Syahwa.id</button><button type="button" class="pd-toc-item" data-pd="pd-2">2. Memulai: masuk, menu, dan Beranda</button><button type="button" class="pd-toc-item" data-pd="pd-3">3. Kasir DAPOER ABATA</button><button type="button" class="pd-toc-item" data-pd="pd-4">4. Pesanan Catering</button><button type="button" class="pd-toc-item" data-pd="pd-5">5. Celenganku dan saldo otomatis</button><button type="button" class="pd-toc-item" data-pd="pd-6">6. Tabungan Emas</button><button type="button" class="pd-toc-item" data-pd="pd-7">7. Alur Danaku</button><button type="button" class="pd-toc-item" data-pd="pd-8">8. Rencana Masa Depan</button><button type="button" class="pd-toc-item" data-pd="pd-9">9. Alur kerja sehari-hari</button><button type="button" class="pd-toc-item" data-pd="pd-10">10. Pengaturan di spreadsheet</button><button type="button" class="pd-toc-item" data-pd="pd-11">11. Masalah umum dan solusinya</button><button type="button" class="pd-toc-item" data-pd="pd-12">12. Untuk pemelihara: memperbarui aplikasi</button></div></div>
+    <div class="tumpuk">
+<div class="kartu pd-bab" id="pd-1"><h2>1. Mengenal Syahwa.id</h2>
+<p>Syahwa.id adalah aplikasi keuangan keluarga Syahrul dan istri. Satu aplikasi ini mencatat usaha DAPOER ABATA, simpanan, emas, uang rumah tangga, dan rencana masa depan. Semua data tersimpan di Google Spreadsheet milik Anda sendiri.</p>
+<div class="tabel-wadah"><table><thead><tr><th>Anak aplikasi</th><th>Gunanya</th><th>Contoh yang dicatat</th></tr></thead><tbody><tr><td>Kasir DAPOER ABATA</td><td>Mencatat usaha Nasi Kebuli dan Catering Abata</td><td>Penjualan, struk, produksi, belanja bahan, makanan tidak laku, laba</td></tr><tr><td>Pesanan (di dalam Kasir)</td><td>Mengelola pesanan catering dari DP sampai lunas</td><td>Pesanan 7,5 juta, modal 5 juta, laba 2,5 juta</td></tr><tr><td>Celenganku</td><td>Daftar semua simpanan dan saldonya</td><td>Cash, BSI, celengan, deposito, emas</td></tr><tr><td>Tabungan Emas</td><td>Mencatat pembelian dan penjualan emas</td><td>Antam 5 gram, harga beli, nilai hari ini</td></tr><tr><td>Alur Danaku</td><td>Uang masuk dan keluar rumah tangga</td><td>Laba usaha, listrik, sekolah anak, belanja dapur</td></tr><tr><td>Rencana Masa Depan</td><td>Target tabungan jangka panjang</td><td>Umrah, sekolah anak, rumah</td></tr></tbody></table></div>
+<h3>Cara membaca buku ini</h3>
+<ul><li>Bagian 2 menjelaskan cara membuka aplikasi dan berpindah menu. Baca ini lebih dulu.</li><li>Bagian 3 sampai 8 menjelaskan setiap anak aplikasi, satu per satu.</li><li>Bagian 9 berisi contoh alur kerja dari awal sampai akhir. Baca ini kalau lupa urutan mencatat.</li><li>Bagian 11 berisi masalah yang sering muncul dan cara mengatasinya.</li><li>Bagian 12 hanya untuk Anda sebagai pengelola, saat aplikasi perlu diperbarui.</li></ul>
+<p>Semua gambar di buku ini diambil dari aplikasi Syahwa.id yang diisi <b>data contoh</b>. Angka di gambar bukan data keuangan Anda yang sebenarnya.</p>
+<h3>Tiga aturan emas</h3>
+<ol><li><b>Catat saat itu juga.</b> Belanja, penjualan, dan pembayaran paling akurat dicatat di hari yang sama.</li><li><b>Selalu pilih sumber uangnya.</b> Setiap kali uang keluar atau masuk, pilih Cash atau BSI. Dengan begitu saldo di Celenganku selalu ikut berubah sendiri.</li><li><b>Cocokkan saldo seminggu sekali.</b> Bandingkan saldo di aplikasi dengan isi dompet dan saldo BSI di m-banking. Kalau beda, pakai tombol "Samakan saldo" (Bagian 5).</li></ol>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-2"><h2>2. Memulai: masuk, menu, dan Beranda</h2>
+<p>Buka aplikasi di alamat <b><a href="https://bump-bot.github.io/syahwa-id/" target="_blank" rel="noopener">https://bump-bot.github.io/syahwa-id/</a></b>, masukkan PIN, lalu pilih anak aplikasi dari menu samping.</p>
+<h3>Masuk dengan PIN</h3>
+<ol><li>Buka alamat di atas, atau ketuk ikon Syahwa.id di layar HP.</li><li>Ketik PIN pada kolom <b>PIN</b>, lalu tekan <b>Masuk</b>.</li><li>Aplikasi mengingat Anda selama 30 hari. Setelah itu PIN diminta lagi.</li></ol>
+<p>PIN disimpan di spreadsheet data, sheet <b>Pengaturan</b>, baris <b>PIN Aplikasi</b>. Minimal 4 angka. Cara menggantinya ada di Bagian 10.</p>
+<h3>Memasang di HP agar seperti aplikasi</h3>
+<p><b>Android (Chrome):</b></p>
+<ol><li>Buka alamat Syahwa.id di Chrome.</li><li>Ketuk titik tiga di kanan atas.</li><li>Pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.</li><li>Ikon Syahwa.id muncul di layar HP. Selanjutnya buka dari ikon itu.</li></ol>
+<p><b>iPhone (Safari):</b></p>
+<ol><li>Buka alamat Syahwa.id di Safari.</li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambahkan ke Layar Utama</b>, lalu <b>Tambah</b>.</li></ol>
+<figure class="pd-gambar"><a href="panduan/p01-masuk-menu.webp" target="_blank" rel="noopener"><img src="panduan/p01-masuk-menu.webp" alt="Layar masuk dan menu samping" loading="lazy" decoding="async"></a><figcaption>Kiri: layar masuk dengan PIN. Kanan: menu samping di HP.</figcaption></figure>
+<h3>Menu samping</h3>
+<p>Di HP, ketuk tombol menu (tiga garis) di kiri atas untuk membuka menu. Di laptop, menu selalu terlihat di kiri.</p>
+<div class="tabel-wadah"><table><thead><tr><th>Menu</th><th>Keterangan kecil di bawahnya</th><th>Isi</th></tr></thead><tbody><tr><td>Beranda</td><td>Ringkasan semua aplikasi</td><td>Rekap seluruh keuangan keluarga</td></tr><tr><td>Kasir Dapoer Abata</td><td>Penjualan &amp; produksi</td><td>Dashboard, Transaksi, Pesanan catering, Daftar menu, Produksi, Belanja, Tidak laku</td></tr><tr><td>Celenganku</td><td>Tunai, aset &amp; emas</td><td>Semua simpanan dan saldonya</td></tr><tr><td>Tabungan Emas</td><td>Emas, tujuan &amp; harga hari ini</td><td>Keping emas, pembelian, penjualan</td></tr><tr><td>Alur Danaku</td><td>Dana masuk &amp; keluar</td><td>Pemasukan dan pengeluaran rumah tangga</td></tr><tr><td>Rencana Masa Depan</td><td>Umrah, haji, sekolah, pensiun</td><td>Target dan kebutuhan per bulan</td></tr><tr><td>Panduan</td><td>Cara memakai aplikasi</td><td>Buku panduan ini, lengkap dengan gambar</td></tr><tr><td>Spreadsheet data</td><td>PIN, nama &amp; alamat struk</td><td>Membuka spreadsheet utama</td></tr><tr><td>Spreadsheet emas</td><td>Data asli tabungan emas</td><td>Membuka spreadsheet emas</td></tr><tr><td>Keluar</td><td>Kunci aplikasi</td><td>Keluar; PIN diminta lagi saat dibuka</td></tr></tbody></table></div>
+<figure class="pd-gambar"><a href="panduan/p20-laptop.webp" target="_blank" rel="noopener"><img src="panduan/p20-laptop.webp" alt="Beranda di laptop" loading="lazy" decoding="async"></a><figcaption>Di laptop, menu samping selalu terlihat di kiri.</figcaption></figure>
+<p>Di bagian paling bawah menu tertulis nomor versi, misalnya <b>Syahwa.id versi 08.12.2026-11</b>. Nomor ini dipakai untuk memastikan aplikasi sudah versi terbaru.</p>
+<h3>Memilih periode</h3>
+<p>Banyak layar punya pilihan periode: <b>Hari ini</b>, <b>7 hari</b>, <b>Bulan ini</b>, <b>Bulan lalu</b>, <b>Tahun ini</b>, dan <b>Pilih tanggal</b>. Angka di layar mengikuti periode yang dipilih.</p>
+<div class="tabel-wadah"><table><thead><tr><th>Layar</th><th>Periode awal</th></tr></thead><tbody><tr><td>Beranda</td><td>Bulan ini</td></tr><tr><td>Kasir (Dashboard dan Transaksi)</td><td>Hari ini</td></tr><tr><td>Produksi, Belanja, Tidak laku</td><td>7 hari</td></tr><tr><td>Alur Danaku</td><td>Bulan ini</td></tr></tbody></table></div>
+<h3>Beranda</h3>
+<p>Beranda adalah ringkasan semua anak aplikasi dalam satu layar. Ketuk kartu mana pun untuk membuka anak aplikasinya.</p>
+<ul><li><b>Salam dan jumlah hal yang perlu perhatian.</b> Contoh: "2 hal perlu perhatian Anda", atau "Tidak ada yang perlu dikhawatirkan di periode ini".</li><li><b>Kartu ringkas:</b> Laba kasir, Tunai/rekening &amp; aset, Sisa dana (masuk dikurangi keluar), dan Tabungan emas (gram dan nilainya).</li><li><b>Total kekayaan keluarga:</b> isi Celenganku ditambah nilai emas pada harga hari ini.</li><li><b>Kartu per unit usaha:</b> laba, penjualan, dan belanja Nasi Kebuli serta Catering Abata.</li><li><b>Saldo saat ini:</b> saldo setiap Cash dan rekening bank. Saldo minus ditampilkan merah.</li><li><b>Perlu perhatian:</b> peringatan dan saran. Contoh: pengeluaran naik, porsi tidak laku banyak.</li><li><b>Pantauan usaha:</b> porsi diproduksi, porsi tidak laku, dan pengeluaran terbesar.</li><li><b>Rencana masa depan:</b> kemajuan setiap rencana dalam persen dan berapa yang perlu disisihkan per bulan.</li></ul>
+<figure class="pd-gambar"><a href="panduan/p02-beranda.webp" target="_blank" rel="noopener"><img src="panduan/p02-beranda.webp" alt="Beranda bagian atas" loading="lazy" decoding="async"></a><figcaption>Kiri: salam, kartu ringkas, dan total kekayaan keluarga. Kanan: pilihan periode, saldo saat ini, dan perlu perhatian.</figcaption></figure>
+<figure class="pd-gambar"><a href="panduan/p03-beranda-bawah.webp" target="_blank" rel="noopener"><img src="panduan/p03-beranda-bawah.webp" alt="Beranda bagian bawah" loading="lazy" decoding="async"></a><figcaption>Kiri: laba per unit usaha. Kanan: kemajuan rencana masa depan.</figcaption></figure>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-3"><h2>3. Kasir DAPOER ABATA</h2>
+<p>Kasir mencatat semua kegiatan usaha: menu, produksi, penjualan, belanja, porsi tidak laku, dan pesanan catering. Labanya dihitung otomatis: <b>penjualan dikurangi belanja</b>.</p>
+<h3>Memilih unit usaha</h3>
+<p>Di bagian atas Kasir ada tiga tombol: <b>Semua</b>, <b>Nasi Kebuli</b>, dan <b>Catering Abata</b>.</p>
+<ul><li>Pilih <b>Semua</b> untuk melihat gabungan kedua usaha.</li><li>Pilih satu unit sebelum mencatat penjualan, menu, produksi, atau tidak laku. Kalau masih di Semua, aplikasi akan meminta Anda memilih unit dulu.</li></ul>
+<p>Di bawahnya ada tab: <b>Dashboard</b>, <b>Transaksi</b>, <b>Pesanan</b>, <b>Daftar menu</b>, <b>Produksi</b>, <b>Belanja</b>, dan <b>Tidak laku</b>. Geser tab ke kiri untuk melihat tab yang tersembunyi.</p>
+<h3>Dashboard kasir</h3>
+<p>Dashboard menunjukkan hasil usaha pada periode yang dipilih (awalnya <b>Hari ini</b>).</p>
+<div class="tabel-wadah"><table><thead><tr><th>Kotak</th><th>Artinya</th></tr></thead><tbody><tr><td>Laba</td><td>Penjualan dikurangi belanja</td></tr><tr><td>Total penjualan</td><td>Jumlah uang penjualan, jumlah transaksi, dan porsi terjual</td></tr><tr><td>Pengeluaran belanja</td><td>Total belanja bahan</td></tr><tr><td>Produksi</td><td>Porsi yang dibuat</td></tr><tr><td>Tidak laku</td><td>Porsi yang tidak terjual dan nilainya dalam rupiah</td></tr><tr><td>Penjualan dan belanja per hari</td><td>Grafik batang per hari: hijau = penjualan, kuning = belanja</td></tr><tr><td>Menu paling laku</td><td>Urutan menu dari yang paling banyak terjual</td></tr><tr><td>Riwayat transaksi</td><td>Semua nota pada periode itu</td></tr></tbody></table></div>
+<figure class="pd-gambar"><a href="panduan/p04-kasir-dashboard.webp" target="_blank" rel="noopener"><img src="panduan/p04-kasir-dashboard.webp" alt="Dashboard kasir" loading="lazy" decoding="async"></a><figcaption>Dashboard kasir: pilihan unit, periode, laba, penjualan, belanja, produksi, tidak laku, dan menu paling laku.</figcaption></figure>
+<h3>Daftar menu</h3>
+<p>Daftar menu adalah sumber nama dan harga untuk Transaksi, Produksi, dan Tidak laku. Setiap unit punya daftar menunya sendiri.</p>
+<ol><li>Pilih unitnya, misalnya <b>Nasi Kebuli</b>.</li><li>Buka tab <b>Daftar menu</b>.</li><li>Isi <b>Nama menu</b> dan <b>Harga jual (Rp)</b>, lalu tekan <b>Simpan menu</b>.</li><li>Untuk mengganti harga, tekan <b>Ubah</b> di baris menu, ganti harganya, lalu simpan.</li><li>Menu yang sudah tidak dijual bisa dihentikan tanpa dihapus. Menu itu hilang dari Transaksi, tetapi riwayat penjualannya tetap ada. Tekan <b>Jual lagi</b> untuk memunculkannya kembali.</li></ol>
+<h3>Produksi (stok porsi harian)</h3>
+<p>Catat berapa porsi yang dibuat setiap hari. Dengan begitu, Transaksi bisa menunjukkan sisa porsi.</p>
+<ol><li>Buka tab <b>Produksi</b>.</li><li>Isi <b>Tanggal produksi</b>, pilih <b>Menu</b> (harga terisi sendiri), dan isi <b>Jumlah produksi (porsi)</b>.</li><li>Tekan <b>Simpan menu</b>.</li></ol>
+<p>Di Transaksi, setiap kartu menu lalu menunjukkan <b>Sisa 3 dari 30 porsi</b>. Kartu berubah menjadi <b>Habis</b> kalau porsinya sudah terjual semua. Kalau produksi tidak dicatat, kartu menunjukkan <b>Stok tidak dicatat</b>, dan menu tetap bisa dijual.</p>
+<figure class="pd-gambar"><a href="panduan/p09-menu-produksi.webp" target="_blank" rel="noopener"><img src="panduan/p09-menu-produksi.webp" alt="Daftar menu dan produksi" loading="lazy" decoding="async"></a><figcaption>Kiri: Daftar menu Nasi Kebuli. Kanan: formulir Produksi dan riwayatnya.</figcaption></figure>
+<h3>Transaksi (penjualan dan struk)</h3>
+<p>Transaksi adalah layar kasir untuk melayani pembeli.</p>
+<ol><li>Pilih unit <b>Nasi Kebuli</b> di bagian atas.</li><li>Buka tab <b>Transaksi</b>. Pastikan <b>Tanggal transaksi</b> benar. Tanggal ini bisa diganti untuk mencatat penjualan hari sebelumnya.</li><li>Ketuk kartu menu. Setiap ketukan menambah 1 porsi ke daftar <b>Pesanan</b>. Pakai kolom <b>Cari menu…</b> kalau menunya banyak.</li><li>Ubah jumlah dengan tombol <b>−</b> dan <b>+</b>.</li><li>Untuk barang yang tidak ada di daftar menu, buka <b>Tambah item di luar daftar</b>. Isi nama, harga, dan qty, lalu tekan <b>Masukkan ke pesanan</b>.</li><li>Pilih <b>Metode bayar</b>: Tunai, Transfer, atau QRIS.</li><li>Pilih <b>Uang diterima di</b>. Tunai biasanya ke <b>Cash (Dompet)</b>. Transfer dan QRIS biasanya ke <b>BSI</b>. Saldo simpanan yang dipilih langsung bertambah.</li><li>Untuk tunai, isi <b>Uang diterima</b> atau ketuk tombol cepat (<b>Uang pas</b>, Rp60.000, Rp100.000). <b>Kembalian</b> dihitung otomatis.</li><li>Tekan <b>Simpan dan cetak struk</b>.</li></ol>
+<p>Setelah tersimpan, muncul jendela <b>Transaksi tersimpan</b> berisi struk.</p>
+<div class="tabel-wadah"><table><thead><tr><th>Tombol</th><th>Fungsinya</th></tr></thead><tbody><tr><td>Cetak struk</td><td>Membuka jendela cetak HP. Pilih printer thermal 58 mm yang sudah tersambung ke HP.</td></tr><tr><td>Bagikan gambar (WhatsApp)</td><td>Mengirim struk sebagai gambar ke WhatsApp pembeli</td></tr><tr><td>Simpan gambar</td><td>Menyimpan struk sebagai gambar di HP</td></tr><tr><td>Transaksi baru</td><td>Menutup struk dan mengosongkan pesanan untuk pembeli berikutnya</td></tr></tbody></table></div>
+<figure class="pd-gambar"><a href="panduan/p05-transaksi.webp" target="_blank" rel="noopener"><img src="panduan/p05-transaksi.webp" alt="Transaksi dan struk" loading="lazy" decoding="async"></a><figcaption>Kiri: memilih menu (perhatikan "Sisa 3 dari 30 porsi" dan "Habis"). Tengah: daftar pesanan dan pembayaran. Kanan: struk tersimpan.</figcaption></figure>
+<p>Struk berisi logo DAPOER ABATA, nama unit, alamat, nomor transaksi, daftar menu, total, QR brosur Dapoer Abata, dan logo Syahwa.id.</p>
+<p><b>Salah input?</b> Gulir ke <b>Riwayat transaksi di tanggal ini</b>, lalu tekan <b>Hapus</b> pada nota yang salah. Nota itu tidak dihitung lagi sebagai pendapatan, porsinya kembali ke sisa menu, dan saldo simpanannya ikut dikoreksi.</p>
+<h3>Belanja</h3>
+<p>Catat setiap belanja bahan di sini supaya laba usaha akurat.</p>
+<ol><li>Pilih unit yang berbelanja, lalu buka tab <b>Belanja</b>.</li><li>Isi <b>Tanggal belanja</b>, <b>Nama barang</b>, <b>Qty</b>, <b>Satuan</b> (kg, ikat, pcs), dan <b>Harga satuan</b>. Total dihitung sendiri.</li><li>Pilih <b>Uang diambil dari</b>: Cash atau BSI. Saldo simpanan itu langsung berkurang.</li><li><b>Untuk pesanan</b>: biarkan <b>Bukan untuk pesanan (belanja harian)</b> untuk belanja jualan biasa. Pilih nama pesanan kalau belanja ini modal catering (Bagian 4).</li><li>Tekan <b>Simpan belanja</b>.</li></ol>
+<p>Belanja untuk pesanan yang belum selesai diberi label <b>Pesanan …, menunggu selesai</b>. Belanja ini belum mengurangi laba sampai pesanannya lunas atau selesai.</p>
+<figure class="pd-gambar"><a href="panduan/p10-belanja.webp" target="_blank" rel="noopener"><img src="panduan/p10-belanja.webp" alt="Belanja" loading="lazy" decoding="async"></a><figcaption>Kiri: formulir belanja dengan "Uang diambil dari" dan "Untuk pesanan". Kanan: daftar belanja, termasuk belanja pesanan yang masih menunggu.</figcaption></figure>
+<h3>Tidak laku</h3>
+<p>Catat porsi yang tersisa di akhir hari. Angka ini membantu menentukan jumlah produksi berikutnya.</p>
+<ol><li>Buka tab <b>Tidak laku</b>.</li><li>Isi <b>Tanggal</b>, pilih <b>Menu</b> (harga terisi sendiri), lalu isi <b>Jumlah tidak laku</b>.</li><li>Tekan <b>Simpan</b>.</li></ol>
+<p>Porsi tidak laku tidak mengubah laba, karena bahannya sudah dihitung di Belanja. Angkanya muncul di Dashboard dan Beranda sebagai pantauan.</p>
+<figure class="pd-gambar sempit"><a href="panduan/p11-tidak-laku.webp" target="_blank" rel="noopener"><img src="panduan/p11-tidak-laku.webp" alt="Porsi tidak laku" loading="lazy" decoding="async"></a><figcaption>Formulir porsi tidak laku dan riwayat 7 hari terakhir.</figcaption></figure>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-4"><h2>4. Pesanan Catering</h2>
+<p>Pesanan catering dicatat dari awal sampai lunas dalam satu kartu. Aplikasi mencatat modal yang keluar dan pembayaran yang masuk. Saat pesanan lunas, aplikasi menghitung <b>modal yang kembali</b> dan <b>labanya</b>. Laba itu otomatis masuk ke Alur Danaku sebagai keuntungan usaha.</p>
+<h3>Urutan kerja pesanan</h3>
+<ol><li><b>Catat pesanan baru</b> saat pelanggan memesan.</li><li><b>Catat DP</b> kalau pelanggan membayar uang muka.</li><li><b>Catat belanja modal</b> dan pilih pesanannya. Pilih juga sumber uangnya (Cash atau BSI).</li><li><b>Catat pelunasan</b> saat sisa tagihan dibayar.</li><li>Kartu otomatis pindah ke <b>Sudah selesai</b> dengan status <b>Lunas</b>. Laba masuk ke Alur Danaku.</li></ol>
+<div class="pd-alur" role="img" aria-label="Alur pesanan catering: laba dihitung saat lunas, lalu masuk ke Alur Danaku">
+<div class="pd-langkah"><b>1. Pesanan baru</b><span>Rp7,5 jt, 300 porsi</span></div><i aria-hidden="true"></i>
+<div class="pd-langkah"><b>2. Terima DP</b><span>+Rp3.000.000 ke BSI</span></div><i aria-hidden="true"></i>
+<div class="pd-langkah"><b>3. Catat belanja</b><span>&minus;Rp5.000.000 dari BSI</span></div><i aria-hidden="true"></i>
+<div class="pd-langkah"><b>4. Pelunasan</b><span>+Rp4.500.000 ke BSI</span></div><i aria-hidden="true"><em>dibayar penuh</em></i>
+<div class="pd-langkah utama"><b>Status otomatis: Lunas</b><span>Modal Rp5.000.000 kembali</span><span>Laba Rp2.500.000</span></div><i aria-hidden="true"></i>
+<div class="pd-langkah"><b>Alur Danaku</b><span>Keuntungan usaha +Rp2.500.000, Catering Abata</span></div>
+</div>
+<p class="pd-ket">Alur pesanan catering, contoh pesanan Bu Ani.</p>
+<p>Setiap langkah yang memilih BSI atau Cash langsung mengubah saldo simpanan itu. Laba baru dihitung setelah pesanan dibayar penuh.</p>
+<h3>Langkah 1: mencatat pesanan baru</h3>
+<ol><li>Buka <b>Kasir</b>, lalu tab <b>Pesanan</b>.</li><li>Isi <b>Nama pelanggan</b>, misalnya Bu Ani atau Masjid Al-Ikhlas.</li><li>Isi <b>Tanggal acara</b>.</li><li><b>Menu (opsional)</b>: pilih paket, misalnya Paket 25.000. Harga per porsi dipakai untuk mengisi nilai pesanan.</li><li>Isi <b>Jumlah porsi</b>. Kalau menu dipilih, <b>Nilai pesanan (Rp)</b> terisi sendiri (porsi × harga). Nilai ini boleh diganti kalau ada harga khusus.</li><li>Isi <b>Catatan</b> kalau perlu, misalnya "Aqiqah, antar jam 10".</li><li>Tekan <b>Simpan pesanan</b>. Kartu pesanan muncul di bagian <b>Sedang berjalan</b>.</li></ol>
+<p>Pesanan otomatis masuk ke unit <b>Catering Abata</b> kalau unit itu yang sedang dipilih.</p>
+<h3>Langkah 2 dan 4: menerima DP dan pelunasan</h3>
+<ol><li>Di kartu pesanan, tekan <b>Terima pembayaran</b>.</li><li>Pilih <b>Jenis</b>: <b>DP</b>, <b>Pelunasan</b>, atau <b>Pembayaran</b> (cicilan biasa).</li><li><b>Jumlah (Rp)</b> sudah terisi dengan sisa tagihan. Ganti kalau yang dibayar berbeda.</li><li>Isi <b>Tanggal</b> pembayaran.</li><li>Pilih <b>Uang masuk ke</b>: BSI untuk transfer, Cash untuk tunai. Saldonya langsung bertambah.</li><li>Tekan <b>Simpan pembayaran</b>.</li></ol>
+<p>Kalau total pembayaran sudah sama dengan nilai pesanan, status berubah menjadi <b>Lunas</b>. Muncul pesan "Pesanan … lunas. Labanya sudah masuk ke Alur Danaku."</p>
+<figure class="pd-gambar"><a href="panduan/p06-pesanan-baru.webp" target="_blank" rel="noopener"><img src="panduan/p06-pesanan-baru.webp" alt="Pesanan baru dan terima pembayaran" loading="lazy" decoding="async"></a><figcaption>Kiri: formulir pesanan baru. Kanan: jendela Terima pembayaran dengan sisa tagihan yang sudah terisi.</figcaption></figure>
+<h3>Langkah 3: mencatat belanja modal</h3>
+<p>Ada dua cara, hasilnya sama:</p>
+<ul><li>Di kartu pesanan, tekan <b>Catat belanja</b>. Layar Belanja terbuka dengan pesanan itu sudah terpilih.</li><li>Atau buka tab <b>Belanja</b>, lalu pilih nama pesanan di kolom <b>Untuk pesanan</b>.</li></ul>
+<p>Jangan lupa memilih <b>Uang diambil dari</b>. Contoh: modal diambil dari BSI, maka saldo BSI langsung berkurang.</p>
+<h3>Membaca kartu pesanan</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Bagian kartu</th><th>Artinya</th></tr></thead><tbody><tr><td>Nama, tanggal acara, porsi, catatan</td><td>Data pesanan</td></tr><tr><td>Lencana status</td><td><b>Berjalan</b>, <b>Lunas</b>, <b>Selesai</b>, atau <b>Batal</b></td></tr><tr><td>Nilai pesanan</td><td>Harga total yang disepakati</td></tr><tr><td>Sudah dibayar</td><td>Total DP dan cicilan, plus "kurang Rp…" kalau belum lunas</td></tr><tr><td>Modal belanja</td><td>Total belanja yang ditautkan ke pesanan ini</td></tr><tr><td>Modal: … dari …</td><td>Sumber modal, misalnya "Rp5.000.000 dari BSI"</td></tr><tr><td>Pembayaran: … ke …</td><td>Ke mana uang pelanggan masuk</td></tr><tr><td>Kotak kuning</td><td>Pesanan masih berjalan: "Laba dihitung saat pesanan lunas"</td></tr><tr><td>Kotak hijau</td><td>Pesanan selesai: laba, modal yang sudah kembali, dan keterangan bahwa laba masuk ke Alur Danaku</td></tr><tr><td>Rincian belanja dan pembayaran</td><td>Ketuk untuk melihat setiap belanja dan pembayaran</td></tr></tbody></table></div>
+<figure class="pd-gambar"><a href="panduan/p07-pesanan-kartu.webp" target="_blank" rel="noopener"><img src="panduan/p07-pesanan-kartu.webp" alt="Kartu pesanan" loading="lazy" decoding="async"></a><figcaption>Kiri: pesanan Pak Budi yang masih berjalan (kotak kuning). Kanan: pesanan Bu Ani yang sudah lunas (kotak hijau berisi laba).</figcaption></figure>
+<h3>Tombol lain di kartu</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Tombol</th><th>Kapan dipakai</th></tr></thead><tbody><tr><td>Tandai selesai</td><td>Pesanan sudah selesai tetapi tidak dibayar penuh, misalnya ada diskon. Laba dihitung dari yang sudah dibayar dikurangi modal.</td></tr><tr><td>Batalkan</td><td>Pesanan batal. Uang yang sudah masuk dan modal yang sudah keluar tetap dihitung, jadi bisa terlihat rugi.</td></tr><tr><td>Buka lagi</td><td>Mengembalikan pesanan Selesai atau Batal menjadi Berjalan</td></tr><tr><td>Ubah</td><td>Mengganti nama, tanggal, porsi, nilai, atau catatan</td></tr><tr><td>× (hapus)</td><td>Menghapus pesanan. Hanya bisa kalau pesanan belum punya belanja atau pembayaran.</td></tr></tbody></table></div>
+<h3>Ringkasan di atas daftar pesanan</h3>
+<ul><li><b>Pesanan berjalan</b>: jumlah pesanan yang belum selesai, dan total yang belum dibayar.</li><li><b>Modal tertanam</b>: belanja untuk pesanan yang belum selesai.</li><li><b>Laba pesanan selesai</b>: total laba dari pesanan yang sudah lunas atau selesai.</li></ul>
+<figure class="pd-gambar sempit"><a href="panduan/p08-pesanan-ringkasan.webp" target="_blank" rel="noopener"><img src="panduan/p08-pesanan-ringkasan.webp" alt="Ringkasan pesanan" loading="lazy" decoding="async"></a><figcaption>Ringkasan pesanan di atas daftar.</figcaption></figure>
+<h3>Contoh angka</h3>
+<p>Pesanan Bu Ani senilai Rp7.500.000 untuk 300 porsi:</p>
+<div class="tabel-wadah"><table><thead><tr><th>Kejadian</th><th>Uang</th><th>Saldo BSI berubah</th></tr></thead><tbody><tr><td>DP ditransfer ke BSI</td><td>+Rp3.000.000</td><td>naik Rp3.000.000</td></tr><tr><td>Belanja beras dari BSI</td><td>−Rp1.500.000</td><td>turun Rp1.500.000</td></tr><tr><td>Belanja daging kambing dari BSI</td><td>−Rp3.500.000</td><td>turun Rp3.500.000</td></tr><tr><td>Pelunasan ditransfer ke BSI</td><td>+Rp4.500.000</td><td>naik Rp4.500.000</td></tr><tr><td><b>Hasil</b></td><td>Modal Rp5.000.000 kembali, laba Rp2.500.000</td><td>naik Rp2.500.000</td></tr></tbody></table></div>
+<p>Laba Rp2.500.000 tercatat sekali saja, sebagai keuntungan usaha Catering Abata di Alur Danaku, pada tanggal pesanan lunas.</p>
+<p><b>Penting:</b> jangan mencatat pembayaran pesanan lagi di Transaksi atau di Alur Danaku. Pembayaran cukup dicatat lewat <b>Terima pembayaran</b>, supaya tidak terhitung dua kali.</p>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-5"><h2>5. Celenganku dan saldo otomatis</h2>
+<p>Celenganku adalah daftar semua tempat uang keluarga disimpan. Simpanan berjenis <b>Uang Tunai</b> dan <b>Tabungan Bank</b> punya <b>saldo otomatis</b>: saldonya naik dan turun sendiri mengikuti setiap catatan yang memilih simpanan itu.</p>
+<h3>Isi layar Celenganku</h3>
+<ul><li><b>Total simpanan</b>: semua simpanan ditambah nilai emas pada harga hari ini.</li><li>Kotak per jenis: <b>Uang Tunai</b>, <b>Tabungan Bank</b>, <b>Lainnya</b>, dan <b>Emas</b> (gram dan jumlah keping).</li><li><b>Tabungan emas</b>: berat, harga per gram, modal beli, dan untung/rugi. Tombol <b>Buka Tabungan Emas</b> membuka anak aplikasi emas.</li><li>Tombol <b>Perbarui harga emas</b> membaca ulang harga emas terbaru dari spreadsheet emas.</li><li><b>Daftar simpanan</b>: tabel semua simpanan.</li><li><b>Pindah dana</b> dan <b>Tambah simpanan</b>: formulir di bagian bawah.</li></ul>
+<figure class="pd-gambar"><a href="panduan/p12-celengan-atas.webp" target="_blank" rel="noopener"><img src="panduan/p12-celengan-atas.webp" alt="Celenganku dan pindah dana" loading="lazy" decoding="async"></a><figcaption>Kiri: ringkasan Celenganku. Kanan: formulir Pindah dana.</figcaption></figure>
+<h3>Jenis simpanan</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Jenis</th><th>Contoh</th><th>Saldo otomatis?</th></tr></thead><tbody><tr><td>Uang Tunai</td><td>Cash di dompet, kas warung</td><td>Ya</td></tr><tr><td>Tabungan Bank</td><td>BSI, rekening lain</td><td>Ya</td></tr><tr><td>Aset</td><td>Motor, tanah</td><td>Tidak, ubah manual</td></tr><tr><td>Lainnya</td><td>Celengan anak, deposito</td><td>Tidak, ubah manual</td></tr></tbody></table></div>
+<p>Emas tidak dicatat di sini. Emas dicatat di Tabungan Emas (Bagian 6) dan nilainya ikut dijumlahkan otomatis.</p>
+<h3>Menambah simpanan baru</h3>
+<ol><li>Gulir ke <b>Tambah simpanan</b> di bagian bawah.</li><li>Pilih <b>Jenis</b>, misalnya <b>Tabungan Bank</b>.</li><li>Isi <b>Nama / keterangan</b> (misalnya BSI) dan <b>Disimpan di</b> (misalnya BSI atau Dompet).</li><li>Isi <b>Nilai sekarang (Rp)</b>: saldo yang benar-benar ada hari ini.</li><li>Isi <b>Tanggal</b> dan <b>Catatan</b> kalau perlu.</li><li><b>Untuk rencana</b>: pilih rencana kalau simpanan ini khusus untuk tujuan tertentu, misalnya Umrah. Nilainya ikut dihitung di Rencana Masa Depan.</li><li><b>Catat juga di Alur Danaku?</b>: pilih <b>Ya, sebagai setoran tabungan</b> hanya kalau uang ini baru saja disisihkan dari uang belanja rumah tangga. Untuk saldo awal, pilih <b>Tidak</b>.</li><li>Tekan <b>Simpan simpanan</b>.</li></ol>
+<p>Gaji, keuntungan usaha, dan pemasukan lain dicatat di Alur Danaku, bukan di sini. Celenganku hanya mencatat uang yang disimpan.</p>
+<figure class="pd-gambar sempit"><a href="panduan/p13-celengan-tambah.webp" target="_blank" rel="noopener"><img src="panduan/p13-celengan-tambah.webp" alt="Tambah simpanan" loading="lazy" decoding="async"></a><figcaption>Formulir Tambah simpanan.</figcaption></figure>
+<h3>Cara kerja saldo otomatis</h3>
+<p>Nilai yang Anda isi saat menambah simpanan menjadi <b>titik awal</b>. Setelah itu, setiap catatan berikut langsung mengubah saldo:</p>
+<div class="tabel-wadah"><table><thead><tr><th>Catatan</th><th>Saldo simpanan yang dipilih</th></tr></thead><tbody><tr><td>Penjualan di Transaksi ("Uang diterima di")</td><td>Bertambah</td></tr><tr><td>Pembayaran pesanan ("Uang masuk ke")</td><td>Bertambah</td></tr><tr><td>Pemasukan di Alur Danaku</td><td>Bertambah</td></tr><tr><td>Jual emas ("Uang masuk ke")</td><td>Bertambah</td></tr><tr><td>Belanja ("Uang diambil dari")</td><td>Berkurang</td></tr><tr><td>Pengeluaran di Alur Danaku ("Dibayar dari")</td><td>Berkurang</td></tr><tr><td>Beli emas ("Uang dari")</td><td>Berkurang</td></tr><tr><td>Pindah dana</td><td>Berkurang di asal, bertambah di tujuan</td></tr></tbody></table></div>
+<p>Di tabel, simpanan ini diberi lencana <b>Saldo otomatis</b>. Ketuk tulisan <b>… pergerakan sejak …</b> di bawah namanya untuk melihat 10 pergerakan terakhir. Contoh: "Belanja Beras (pesanan) −Rp1.500.000".</p>
+<p>Kalau sebuah catatan dihapus (misalnya belanja yang salah), saldonya otomatis kembali seperti sebelum catatan itu dibuat.</p>
+<figure class="pd-gambar"><a href="panduan/p19-celengan-tabel.webp" target="_blank" rel="noopener"><img src="panduan/p19-celengan-tabel.webp" alt="Daftar simpanan dengan saldo otomatis" loading="lazy" decoding="async"></a><figcaption>Daftar simpanan. Rincian pergerakan BSI sedang dibuka: setiap belanja, pembayaran pesanan, dan catatan Alur Danaku terlihat beserta tanggalnya.</figcaption></figure>
+<h3>Samakan saldo</h3>
+<p>Sesekali saldo di aplikasi bisa berbeda dari kenyataan. Misalnya ada biaya admin bank, atau ada belanja yang lupa dicatat.</p>
+<ol><li>Lihat saldo asli: hitung isi dompet, atau buka m-banking BSI.</li><li>Di Daftar simpanan, tekan <b>Samakan saldo</b> pada simpanan itu.</li><li>Isi <b>Nilai sekarang</b> dengan saldo asli, lalu simpan.</li></ol>
+<p>Nilai baru itu menjadi titik awal yang baru. Pergerakan sebelumnya tidak dihitung lagi. Lakukan ini seminggu sekali, misalnya setiap Jumat.</p>
+<p>Untuk simpanan jenis Aset dan Lainnya, tombolnya bernama <b>Ubah nilai</b> dan cara pakainya sama.</p>
+<h3>Pindah dana</h3>
+<p>Pakai <b>Pindah dana</b> saat uang hanya berpindah tempat dan bukan pemasukan atau pengeluaran.</p>
+<ul><li>Tarik tunai dari BSI ke dompet: <b>Dari</b> BSI, <b>Ke</b> Cash.</li><li>Setor uang tunai ke rekening: <b>Dari</b> Cash, <b>Ke</b> BSI.</li></ul>
+<p>Isi <b>Jumlah (Rp)</b>, <b>Tanggal</b>, dan <b>Catatan</b> (misalnya "Tarik tunai"), lalu tekan <b>Pindahkan</b>. Total kekayaan tidak berubah, hanya tempatnya yang berpindah.</p>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-6"><h2>6. Tabungan Emas</h2>
+<p>Tabungan Emas membaca dan menulis langsung ke spreadsheet emas Anda (Aplikasi Investasi Emas). Setiap keping yang dicatat di sini juga tersimpan di spreadsheet itu, dan sebaliknya.</p>
+<h3>Isi layar</h3>
+<ul><li><b>Harga emas hari ini</b>: harga per gram dan waktu pembaruannya, dibaca dari spreadsheet emas. Tombol <b>Buka spreadsheet emas</b> membuka spreadsheet aslinya.</li><li><b>Nilai emas hari ini</b>: total gram dikali harga hari ini, beserta jumlah keping.</li><li><b>Modal beli</b>: total harga beli dan rata-rata harga per gram.</li><li><b>Untung/rugi</b>: nilai hari ini dikurangi modal, juga dalam persen.</li><li><b>Sudah terjual</b>: jumlah keping yang sudah dijual dan hasilnya.</li><li><b>Per brand</b>: total gram per merek, misalnya Antam 15 gr dan UBS 2 gr.</li><li><b>Tujuan tabungan emas</b>: kartu per tujuan (misalnya Umrah) dengan persentase target, kekurangan dalam rupiah, dan perkiraan gram yang masih dibutuhkan.</li><li><b>Daftar keping emas</b>: setiap keping dengan tanggal beli, brand, ID produk, berat, harga beli, dan nilai sekarang.</li></ul>
+<figure class="pd-gambar"><a href="panduan/p14-emas.webp" target="_blank" rel="noopener"><img src="panduan/p14-emas.webp" alt="Tabungan Emas" loading="lazy" decoding="async"></a><figcaption>Kiri: harga dan nilai emas. Tengah: tujuan tabungan emas. Kanan: formulir pembelian emas.</figcaption></figure>
+<h3>Mencatat pembelian emas</h3>
+<ol><li>Gulir ke <b>Catat pembelian emas</b>.</li><li>Isi <b>Tanggal beli</b>, <b>Brand</b> (Antam, UBS, dan lain-lain), <b>ID produk</b> (nomor seri di kemasan), dan <b>Tahun terbit</b>.</li><li>Isi <b>Berat (gram)</b> dan <b>Harga per gram (Rp)</b>. <b>Total harga beli</b> muncul di bawah formulir.</li><li>Pilih <b>Tujuan</b>, misalnya Umrah atau Pendidikan Anak.</li><li>Pilih <b>Uang dari</b>: Cash atau BSI. Saldo simpanan itu berkurang sebesar total harga beli.</li><li>Tekan <b>Simpan pembelian</b>.</li></ol>
+<p>Pembelian emas otomatis muncul di Alur Danaku sebagai dana keluar "Beli emas". Jangan dicatat lagi di sana.</p>
+<h3>Menjual emas</h3>
+<ol><li>Di <b>Daftar keping emas</b>, tekan <b>Tandai terjual</b> pada keping yang dijual.</li><li>Isi <b>Tanggal terjual</b> dan <b>Harga terjual (Rp)</b>.</li><li>Pilih <b>Uang masuk ke</b>: Cash atau BSI.</li><li>Tekan <b>Simpan</b>.</li></ol>
+<p>Keping itu tidak lagi dihitung sebagai emas yang dimiliki. Hasil penjualannya otomatis masuk ke Alur Danaku sebagai dana masuk "Jual Emas". Kalau salah tandai, tekan <b>Batalkan</b> pada keping itu untuk mengembalikan statusnya.</p>
+<h3>Harga dan target emas</h3>
+<ul><li>Harga per gram diatur di spreadsheet emas, sheet <b>Setup</b>. Setelah harga diperbarui di sana, tekan <b>Perbarui harga emas</b> di Celenganku.</li><li>Daftar tujuan dan targetnya juga diatur di sheet <b>Setup</b> spreadsheet emas.</li><li>Kalau muncul tulisan "Target belum diatur di sheet Setup", isi target tujuan itu di spreadsheet emas.</li><li>Kalau muncul "Aplikasi emas belum bisa dibaca", periksa <b>ID Spreadsheet Emas</b> di sheet Pengaturan (Bagian 10).</li></ul>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-7"><h2>7. Alur Danaku</h2>
+<p>Alur Danaku mencatat uang masuk dan keluar rumah tangga, lalu menunjukkan ke mana uang paling banyak pergi. Keuntungan usaha dari Kasir dan jual-beli emas masuk ke sini secara otomatis.</p>
+<h3>Perbedaan Celenganku dan Alur Danaku</h3>
+<div class="tabel-wadah"><table><thead><tr><th></th><th>Celenganku</th><th>Alur Danaku</th></tr></thead><tbody><tr><td>Pertanyaan yang dijawab</td><td>Uang kita ada di mana, dan berapa?</td><td>Uang kita datang dari mana, dan dipakai untuk apa?</td></tr><tr><td>Sifat angka</td><td>Saldo pada saat ini</td><td>Arus selama satu periode</td></tr><tr><td>Contoh</td><td>BSI Rp17.210.000, Cash Rp5.703.000</td><td>Gaji masuk Rp5.000.000, listrik keluar Rp300.000</td></tr></tbody></table></div>
+<p>Keduanya terhubung lewat pilihan <b>Dibayar dari</b> atau <b>Masuk ke</b>. Catatan di Alur Danaku yang memilih Cash atau BSI ikut mengubah saldo di Celenganku.</p>
+<h3>Isi layar</h3>
+<ul><li><b>Sisa dana</b>: dana masuk dikurangi dana keluar pada periode itu.</li><li><b>Dana masuk</b>: gaji, pemasukan lain, dan keuntungan usaha.</li><li><b>Keuntungan usaha</b>: dihitung otomatis dari Kasir, semua unit. Laba pesanan catering masuk saat pesanannya lunas.</li><li><b>Dana keluar</b>: semua pengeluaran, termasuk pembelian emas.</li><li><b>Peta sumber dana</b>: rincian dari mana dana masuk (per unit usaha, gaji, dan lain-lain), ditambah <b>Akumulasi harta keluarga</b> (Celenganku ditambah emas).</li><li><b>Pengeluaran per jenis</b>: urutan pengeluaran terbesar beserta persentasenya, dibandingkan dengan periode sebelumnya.</li><li><b>Saran penghematan</b>: saran otomatis berdasarkan pola pengeluaran.</li><li><b>Biaya sekolah per anak</b>: total biaya sekolah per nama anak.</li><li><b>Riwayat</b>: semua catatan pada periode itu, dengan keterangan "dari Cash" atau "ke BSI".</li></ul>
+<figure class="pd-gambar"><a href="panduan/p15-dana-atas.webp" target="_blank" rel="noopener"><img src="panduan/p15-dana-atas.webp" alt="Alur Danaku" loading="lazy" decoding="async"></a><figcaption>Kiri: sisa dana, dana masuk, keuntungan usaha, dan dana keluar. Kanan: peta sumber dana.</figcaption></figure>
+<h3>Mencatat dana masuk atau keluar</h3>
+<ol><li>Buka <b>Alur Danaku</b> dan cari kotak <b>Catat dana</b>.</li><li>Pilih <b>Tipe</b>: <b>Keluar</b> untuk pengeluaran, <b>Masuk</b> untuk pemasukan.</li><li>Pilih <b>Jenis</b>, misalnya Listrik, Belanja Harian, atau Gaji.</li><li>Kalau jenisnya berkaitan dengan sekolah atau anak, kolom <b>Nama anak</b> muncul. Pilih anaknya.</li><li>Isi <b>Jumlah (Rp)</b>.</li><li>Pilih <b>Dibayar dari</b> (untuk dana keluar) atau tujuan uang masuk: Cash atau BSI.</li><li>Isi <b>Tanggal</b> dan <b>Keterangan</b>, misalnya "SPP November".</li><li>Tekan <b>Simpan</b>.</li></ol>
+<figure class="pd-gambar"><a href="panduan/p16-dana-catat.webp" target="_blank" rel="noopener"><img src="panduan/p16-dana-catat.webp" alt="Catat dana dan akumulasi harta" loading="lazy" decoding="async"></a><figcaption>Kiri: formulir Catat dana dengan pilihan "Dibayar dari". Kanan: akumulasi harta keluarga.</figcaption></figure>
+<h3>Yang tidak perlu dicatat di Alur Danaku</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Kejadian</th><th>Sudah tercatat otomatis dari</th></tr></thead><tbody><tr><td>Laba jualan Nasi Kebuli</td><td>Kasir (Transaksi dikurangi Belanja)</td></tr><tr><td>Laba pesanan catering</td><td>Kasir, saat pesanan lunas</td></tr><tr><td>Beli emas</td><td>Tabungan Emas</td></tr><tr><td>Jual emas</td><td>Tabungan Emas</td></tr><tr><td>Tarik tunai, setor ke bank</td><td>Pindah dana di Celenganku (bukan pemasukan atau pengeluaran)</td></tr></tbody></table></div>
+<p>Catatan emas di Riwayat diberi lencana <b>Otomatis dari aplikasi emas</b> dan diubah lewat tombol <b>Ubah di Tabungan Emas</b>.</p>
+<h3>Menambah jenis dan data anak</h3>
+<ul><li><b>Tambah jenis pengeluaran atau pemasukan</b>: isi <b>Nama jenis</b> (misalnya Air PDAM, Arisan), pilih <b>Tipe</b>, lalu tekan <b>Tambah jenis</b>.</li><li><b>Data anak</b>: isi <b>Nama anak</b>, <b>Sekolah</b>, dan <b>Kelas</b>, lalu tekan <b>Tambah anak</b>. Nama anak lalu bisa dipilih saat mencatat biaya sekolah.</li></ul>
+<h3>Menghapus catatan</h3>
+<p>Di <b>Riwayat</b>, tekan tombol hapus pada catatan yang salah. Kalau catatan itu memakai Cash atau BSI, saldonya di Celenganku otomatis kembali.</p>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-8"><h2>8. Rencana Masa Depan</h2>
+<p>Rencana Masa Depan menunjukkan berapa yang sudah terkumpul untuk setiap tujuan keluarga, dan berapa yang perlu disisihkan setiap bulan agar tercapai tepat waktu.</p>
+<h3>Dari mana angka "terkumpul" diambil</h3>
+<p>Terkumpul = <b>emas dengan tujuan yang sama</b> + <b>simpanan di Celenganku yang ditandai "Untuk rencana" itu</b>.</p>
+<p>Contoh: rencana <b>Umrah</b> menghitung semua keping emas bertujuan Umrah, ditambah simpanan Celenganku yang kolom <b>Untuk rencana</b>-nya diisi Umrah. Karena itu, nama rencana harus sama persis dengan nama tujuan di spreadsheet emas.</p>
+<h3>Isi layar</h3>
+<ul><li><b>Terkumpul untuk semua rencana</b>, dari total target.</li><li><b>Masih kurang</b>: total kekurangan semua rencana.</li><li><b>Perlu disisihkan per bulan</b>: jumlah kebutuhan per bulan untuk semua rencana yang punya tenggat.</li><li><b>Rata-rata menabung</b>: rata-rata 3 bulan terakhir dari setoran tabungan dan pembelian emas.</li><li>Peringatan kalau kebutuhan per bulan lebih besar dari kebiasaan menabung, atau pujian kalau kebiasaan menabung sudah cukup.</li><li><b>Emas yang sudah punya tujuan</b>: tujuan emas yang belum dijadikan rencana. Ketuk untuk langsung membuat rencananya.</li><li>Kartu per rencana: persentase, tenggat, terkumpul dari target, rincian emas, <b>Sisihkan per bulan</b> dan sisa bulan, serta setara berapa gram emas per bulan.</li></ul>
+<figure class="pd-gambar"><a href="panduan/p17-rencana.webp" target="_blank" rel="noopener"><img src="panduan/p17-rencana.webp" alt="Rencana Masa Depan" loading="lazy" decoding="async"></a><figcaption>Kiri: ringkasan semua rencana. Kanan: kartu rencana Umrah.</figcaption></figure>
+<h3>Membuat rencana</h3>
+<ol><li>Gulir ke <b>Tambah rencana</b>.</li><li>Isi <b>Nama rencana</b>. Pakai nama yang sama dengan tujuan di spreadsheet emas, misalnya Umrah.</li><li>Isi <b>Target (Rp)</b>.</li><li>Isi <b>Tenggat</b>. Tanpa tenggat, kebutuhan per bulan tidak bisa dihitung.</li><li>Isi <b>Catatan</b> kalau perlu, misalnya "Berangkat berdua".</li><li>Tekan <b>Simpan rencana</b>.</li></ol>
+<figure class="pd-gambar sempit"><a href="panduan/p18-rencana-tambah.webp" target="_blank" rel="noopener"><img src="panduan/p18-rencana-tambah.webp" alt="Tambah rencana" loading="lazy" decoding="async"></a><figcaption>Formulir Tambah rencana.</figcaption></figure>
+<h3>Menabung untuk rencana</h3>
+<p>Setiap kartu rencana punya dua tombol:</p>
+<ul><li><b>Tambah tabungan</b>: jumlahnya sudah terisi dengan kebutuhan per bulan. Pilih <b>Disimpan sebagai</b> (Tabungan Bank, Uang Tunai, atau Lainnya), isi <b>Disimpan di</b> dan <b>Tanggal</b>, lalu simpan. Tabungan ini tersimpan di Celenganku dengan nama "Tabungan …" dan langsung dihitung ke rencana itu.</li><li><b>Beli emas untuk ini</b>: membuka formulir pembelian emas dengan tujuan rencana ini sudah terpilih.</li></ul>
+<p>Tombol <b>Ubah</b> mengganti target, tenggat, atau catatan. Tombol <b>×</b> menghapus rencana. Emas dan simpanannya tidak ikut terhapus.</p>
+<h3>Tanda-tanda di kartu</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Tulisan</th><th>Artinya</th></tr></thead><tbody><tr><td>Alhamdulillah, target sudah tercapai.</td><td>Terkumpul sudah sama atau lebih dari target</td></tr><tr><td>Tenggat sudah lewat. Masih kurang Rp…</td><td>Perbarui tenggat agar kebutuhan per bulan dihitung ulang</td></tr><tr><td>Isi tenggat supaya kebutuhan per bulan bisa dihitung.</td><td>Rencana belum punya tenggat</td></tr></tbody></table></div>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-9"><h2>9. Alur kerja sehari-hari</h2>
+<p>Bagian ini berisi urutan mencatat yang bisa langsung diikuti. Kalau lupa harus mulai dari mana, buka bagian ini.</p>
+<h3>Pertama kali: memulai pencatatan dari nol</h3>
+<p>Lakukan sekali saja, sebelum mencatat apa pun.</p>
+<ol><li><b>Celenganku → Tambah simpanan</b>: jenis <b>Tabungan Bank</b>, nama <b>BSI</b>, nilai = saldo BSI hari ini (contoh Rp9.000.000). Catat juga di Alur Danaku: <b>Tidak</b>.</li><li><b>Celenganku → Tambah simpanan</b>: jenis <b>Uang Tunai</b>, nama <b>Cash</b>, disimpan di <b>Dompet</b>, nilai = uang tunai hari ini (contoh Rp7.000.000). Catat juga di Alur Danaku: <b>Tidak</b>.</li><li>Tambahkan simpanan lain kalau ada, misalnya celengan anak (jenis Lainnya).</li><li><b>Kasir → Daftar menu</b>: periksa menu dan harga setiap unit.</li><li><b>Alur Danaku</b>: tambahkan jenis pengeluaran yang belum ada dan data anak.</li><li><b>Rencana Masa Depan</b>: buat rencana dengan nama yang sama seperti tujuan emas.</li></ol>
+<h3>Setiap hari jualan Nasi Kebuli</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Waktu</th><th>Yang dicatat</th><th>Di mana</th></tr></thead><tbody><tr><td>Setelah belanja bahan</td><td>Belanja, uang dari Cash atau BSI</td><td>Kasir → Belanja</td></tr><tr><td>Setelah masak</td><td>Jumlah porsi tiap menu</td><td>Kasir → Produksi</td></tr><tr><td>Saat ada pembeli</td><td>Penjualan dan struk</td><td>Kasir → Transaksi</td></tr><tr><td>Saat tutup</td><td>Sisa porsi</td><td>Kasir → Tidak laku</td></tr><tr><td>Sebelum tidur</td><td>Lihat laba hari ini</td><td>Kasir → Dashboard</td></tr></tbody></table></div>
+<h3>Setiap ada pesanan catering</h3>
+<ol><li>Pesanan masuk: <b>Kasir → Pesanan → Pesanan baru</b>.</li><li>DP diterima: <b>Terima pembayaran</b>, jenis DP, uang masuk ke BSI atau Cash.</li><li>Belanja bahan: <b>Catat belanja</b> dari kartu pesanan, pilih sumber uangnya.</li><li>Acara selesai dan dilunasi: <b>Terima pembayaran</b>, jenis Pelunasan.</li><li>Periksa kotak hijau di kartu: modal kembali dan laba.</li></ol>
+<h3>Setiap ada pengeluaran rumah tangga</h3>
+<p>Catat di <b>Alur Danaku → Catat dana</b>: Tipe Keluar, jenis yang sesuai, dan <b>Dibayar dari</b> Cash atau BSI.</p>
+<h3>Setiap minggu (contoh: Jumat)</h3>
+<ol><li>Hitung uang di dompet dan buka m-banking BSI.</li><li>Bandingkan dengan <b>Saldo saat ini</b> di Beranda.</li><li>Kalau berbeda, cari dulu catatan yang terlewat. Kalau tidak ketemu, pakai <b>Samakan saldo</b> di Celenganku.</li></ol>
+<h3>Setiap bulan</h3>
+<ol><li>Catat gaji dan pemasukan lain di Alur Danaku (Tipe Masuk).</li><li>Catat tagihan rutin: listrik, SPP, internet.</li><li>Buka <b>Rencana Masa Depan</b>, lalu tekan <b>Tambah tabungan</b> atau <b>Beli emas untuk ini</b> sesuai kebutuhan per bulan.</li><li>Buka <b>Beranda</b> dengan periode <b>Bulan ini</b>, lalu baca <b>Perlu perhatian</b> dan <b>Saran penghematan</b>.</li></ol>
+<h3>Pilihan sumber uang yang tepat</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Kejadian</th><th>Pilih</th></tr></thead><tbody><tr><td>Pembeli bayar tunai</td><td>Uang diterima di: Cash</td></tr><tr><td>Pembeli bayar QRIS atau transfer</td><td>Uang diterima di: BSI</td></tr><tr><td>Belanja pakai uang di dompet</td><td>Uang diambil dari: Cash</td></tr><tr><td>Belanja pakai kartu atau transfer</td><td>Uang diambil dari: BSI</td></tr><tr><td>Tarik tunai di ATM</td><td>Pindah dana: dari BSI ke Cash</td></tr><tr><td>Setor tunai ke bank</td><td>Pindah dana: dari Cash ke BSI</td></tr></tbody></table></div>
+<p>Kalau memilih <b>Tidak mengubah saldo</b>, catatan tetap tersimpan, tetapi saldo Cash dan BSI tidak berubah. Pilihan ini hanya cocok untuk uang dari luar Cash dan BSI.</p>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-10"><h2>10. Pengaturan di spreadsheet</h2>
+<p>Pengaturan aplikasi diubah langsung di spreadsheet data. Buka lewat menu samping, <b>Spreadsheet data</b>, lalu pilih sheet <b>Pengaturan</b>. Ubah hanya kolom <b>Nilai</b>. Perubahan berlaku saat aplikasi dibuka ulang.</p>
+<div class="tabel-wadah"><table><thead><tr><th>Kunci (kolom A)</th><th>Isi kolom Nilai</th><th>Contoh</th></tr></thead><tbody><tr><td>PIN Aplikasi</td><td>PIN untuk masuk, minimal 4 angka</td><td>PIN rahasia Anda, 4 sampai 6 angka</td></tr><tr><td>Nama Usaha</td><td>Nama di struk dan Kasir</td><td>DAPOER ABATA</td></tr><tr><td>Nama Pemilik</td><td>Nama di salam Beranda dan struk</td><td>Syahrul Arif</td></tr><tr><td>Alamat</td><td>Alamat di struk</td><td>DUSUN CARANGKI SELATAN</td></tr><tr><td>Unit Usaha</td><td>Daftar unit, dipisah koma</td><td>Nasi Kebuli, Catering Abata</td></tr><tr><td>Catatan Struk</td><td>Kalimat penutup di struk</td><td>Jazaakumullahu Khoyron</td></tr><tr><td>ID Spreadsheet Emas</td><td>Kode spreadsheet emas (bagian alamat di antara /d/ dan /edit)</td><td>1AbC…xyz</td></tr><tr><td>Sheet Emas</td><td>Nama sheet data emas</td><td>Input</td></tr></tbody></table></div>
+<p><b>Unit Usaha harus dipisah koma (,), bukan &amp;.</b> Tulis "Nasi Kebuli, Catering Abata". Kalau ditulis "Nasi Kebuli &amp; Catering Abata", aplikasi menganggapnya satu unit.</p>
+<h3>Sheet data lainnya</h3>
+<p>Setiap anak aplikasi menyimpan datanya di sheet sendiri. Nama sheet dan judul kolomnya jangan diubah atau dihapus. Aplikasi menambah kolom yang kurang secara otomatis.</p>
+<div class="tabel-wadah"><table><thead><tr><th>Sheet</th><th>Isi</th></tr></thead><tbody><tr><td>K_DaftarMenu</td><td>Daftar menu dan harga per unit</td></tr><tr><td>K_Menu</td><td>Catatan produksi harian</td></tr><tr><td>K_Transaksi</td><td>Penjualan (satu baris per item)</td></tr><tr><td>K_Belanja</td><td>Belanja, sumber uang, dan pesanan terkait</td></tr><tr><td>K_TidakLaku</td><td>Porsi tidak laku</td></tr><tr><td>P_Pesanan</td><td>Pesanan catering</td></tr><tr><td>P_Bayar</td><td>DP, cicilan, dan pelunasan pesanan</td></tr><tr><td>C_Celengan</td><td>Daftar simpanan dan titik awal saldonya</td></tr><tr><td>C_Pindah</td><td>Pindah dana, beli emas, dan jual emas antar simpanan</td></tr><tr><td>D_Transaksi</td><td>Catatan Alur Danaku</td></tr><tr><td>D_Kategori</td><td>Jenis pemasukan dan pengeluaran</td></tr><tr><td>D_Anak</td><td>Data anak</td></tr><tr><td>R_Rencana</td><td>Rencana masa depan</td></tr></tbody></table></div>
+<p>Mengedit data langsung di sheet boleh, misalnya membetulkan salah ketik nama barang. Untuk mengubah angka uang atau menghapus catatan, lebih aman lewat aplikasi, supaya saldo ikut terkoreksi.</p>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-11"><h2>11. Masalah umum dan solusinya</h2>
+<p>Cari masalahnya di kolom kiri, lalu ikuti solusinya.</p>
+<div class="tabel-wadah"><table><thead><tr><th>Masalah</th><th>Penyebab</th><th>Solusi</th></tr></thead><tbody><tr><td>Fitur baru belum muncul</td><td>HP masih memakai versi lama yang tersimpan</td><td>Tutup aplikasi sepenuhnya, lalu buka lagi. Cek nomor versi di bawah menu samping.</td></tr><tr><td>Diminta PIN lagi</td><td>Sesi 30 hari habis, atau tadi menekan Keluar</td><td>Masukkan PIN seperti biasa</td></tr><tr><td>"PIN belum diatur"</td><td>Baris PIN Aplikasi kosong atau kurang dari 4 angka</td><td>Isi PIN di sheet Pengaturan (Bagian 10)</td></tr><tr><td>Saldo Cash atau BSI tidak sesuai</td><td>Ada catatan yang lupa dibuat, salah pilih sumber uang, atau biaya admin bank</td><td>Cari catatan yang terlewat. Kalau tidak ketemu, pakai Samakan saldo.</td></tr><tr><td>Pilihan Cash atau BSI tidak muncul</td><td>Belum ada simpanan jenis Uang Tunai atau Tabungan Bank</td><td>Tambahkan simpanannya di Celenganku, lalu muat ulang aplikasi</td></tr><tr><td>"Simpanan untuk sumber dana tidak ditemukan"</td><td>Simpanan yang dipilih sudah dihapus</td><td>Muat ulang aplikasi, lalu pilih simpanan yang masih ada</td></tr><tr><td>Menu tidak muncul di Transaksi</td><td>Unit yang dipilih salah, atau menu sedang tidak dijual</td><td>Pilih unit yang benar. Cek Daftar menu, lalu tekan Jual lagi.</td></tr><tr><td>Menu tertulis Habis padahal masih ada</td><td>Jumlah produksi yang dicatat kurang</td><td>Tambah catatan Produksi untuk menu itu</td></tr><tr><td>Laba pesanan belum muncul</td><td>Pesanan belum lunas</td><td>Catat pelunasan, atau tekan Tandai selesai</td></tr><tr><td>Pesanan tidak bisa dihapus</td><td>Pesanan sudah punya belanja atau pembayaran</td><td>Hapus dulu belanja dan pembayarannya, atau tekan Batalkan</td></tr><tr><td>Laba catering terhitung dua kali</td><td>Pembayaran pesanan dicatat juga di Transaksi atau Alur Danaku</td><td>Hapus catatan dobel itu. Pembayaran pesanan cukup lewat Terima pembayaran.</td></tr><tr><td>Unit usaha hanya ada satu</td><td>Unit ditulis dengan &amp;, bukan koma</td><td>Ubah sheet Pengaturan menjadi "Nasi Kebuli, Catering Abata"</td></tr><tr><td>Struk terpotong saat dicetak</td><td>Ukuran kertas di jendela cetak belum 58 mm</td><td>Pilih printer thermal dan ukuran kertas 58 mm di jendela cetak</td></tr><tr><td>"Aplikasi emas belum bisa dibaca"</td><td>ID Spreadsheet Emas kosong atau salah</td><td>Periksa ID Spreadsheet Emas di sheet Pengaturan</td></tr><tr><td>Harga emas belum berubah</td><td>Harga baru belum dibaca</td><td>Perbarui harga di spreadsheet emas, lalu tekan Perbarui harga emas di Celenganku</td></tr><tr><td>Aplikasi lambat atau gagal memuat</td><td>Sinyal internet lemah</td><td>Pindah ke sinyal yang lebih baik, lalu tarik layar ke bawah atau buka ulang</td></tr></tbody></table></div>
+<p>Kalau masalah tidak ada di tabel, catat pesan yang muncul di layar dan foto layarnya. Pesan itu membantu menemukan penyebabnya.</p>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+<div class="kartu pd-bab" id="pd-12"><h2>12. Untuk pemelihara: memperbarui aplikasi</h2>
+<p>Bagian ini untuk Anda sebagai pengelola. Pengguna sehari-hari tidak perlu membacanya.</p>
+<h3>Tiga bagian aplikasi</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Bagian</th><th>Isinya</th><th>Letaknya</th></tr></thead><tbody><tr><td>Tampilan</td><td>File <code>index.html</code> dan <code>sw.js</code></td><td>GitHub, repo bump-bot/syahwa-id. Di laptop: folder Documents → GitHub → syahwa-id.</td></tr><tr><td>Server</td><td>File <code>Code.gs</code></td><td>Google Apps Script, di akun Google pemilik proyek</td></tr><tr><td>Data</td><td>Spreadsheet data dan spreadsheet emas</td><td>Google Drive akun yang sama</td></tr></tbody></table></div>
+<h3>Memperbarui tampilan (GitHub Desktop)</h3>
+<ol><li>Ganti file <code>index.html</code> di folder syahwa-id dengan versi baru. Pastikan namanya tetap <code>index.html</code> dan bukan <code>index.html.html</code>.</li><li>Buka <b>GitHub Desktop</b>. File yang berubah muncul di kiri.</li><li>Isi <b>Summary</b> di kiri bawah, misalnya "Saldo otomatis dan pesanan catering".</li><li>Tekan <b>Commit to main</b>.</li><li>Tekan <b>Push origin</b> di bagian atas.</li><li>Tunggu 1–2 menit, lalu buka aplikasi dan cek nomor versi di bawah menu samping.</li></ol>
+<h3>Memperbarui server (Apps Script)</h3>
+<ol><li>Buka proyek Apps Script dengan akun Google pemilik proyek.</li><li>Buka file <b>Code.gs</b>, ganti isinya, lalu tekan <b>Ctrl+S</b>.</li><li>Tekan <b>Terapkan → Kelola deployment</b>.</li><li>Tekan ikon pensil (✏) pada deployment yang aktif.</li><li>Di <b>Versi</b>, pilih <b>Versi baru</b>. Isi <b>Deskripsi</b>.</li><li>Tekan <b>Terapkan</b>, lalu <b>Selesai</b>.</li></ol>
+<p><b>Jangan memilih "Deployment baru".</b> Deployment baru membuat alamat server baru, sehingga aplikasi di HP tidak tersambung lagi. Selalu perbarui deployment yang sudah ada lewat Kelola deployment.</p>
+<p>Pengaturan deployment yang benar: dijalankan sebagai <b>saya (pemilik)</b>, akses <b>Siapa saja</b>.</p>
+<h3>Riwayat versi</h3>
+<div class="tabel-wadah"><table><thead><tr><th>Tanggal</th><th>Versi tampilan</th><th>Versi server</th><th>Isi perubahan</th></tr></thead><tbody><tr><td>8 Des 2026</td><td>08.12.2026-11</td><td>Versi 11</td><td>Menu Panduan di dalam aplikasi</td></tr><tr><td>8 Des 2026</td><td>07.12.2026-10</td><td>Versi 11</td><td>Saldo otomatis Cash dan BSI, pesanan catering (DP, pelunasan, laba), pindah dana</td></tr><tr><td>7 Des 2026</td><td>sebelumnya</td><td>Versi 10</td><td>Rencana Masa Depan dan emas otomatis</td></tr></tbody></table></div>
+<h3>Aturan keamanan</h3>
+<ul><li>PIN aplikasi hanya disimpan di sheet Pengaturan. Jangan ditulis di tempat lain.</li><li>File <code>Code.gs</code> dan <code>.clasprc.json</code> tidak boleh masuk ke repo GitHub, karena repo itu publik.</li><li>Jangan bagikan spreadsheet data ke orang lain. Siapa pun yang bisa membukanya bisa melihat PIN dan semua data keuangan.</li><li>Buat cadangan spreadsheet data sebulan sekali: buka spreadsheet, lalu <b>File → Buat salinan</b>.</li></ul>
+<button type="button" class="tombol kedua kecil pd-atas" data-pd-atas>Kembali ke daftar isi</button></div>
+    </div>
+  </section>
+  <!-- ================= /PANDUAN ================= -->
+
   <!-- ================= RENCANA MASA DEPAN ================= -->
   <section id="v-rencana" hidden>
     <div class="hero kecil">
@@ -862,7 +1145,7 @@ function muatPeriode(k) {
 
 /* ================= NAVIGASI ================= */
 let INIT = null, tampilan = 'beranda', subKasir = 'dash', unit = 'Semua';
-const JUDUL = { beranda: 'Beranda', kasir: 'Kasir Dapoer Abata', celengan: 'Celenganku', emas: 'Tabungan Emas', rencana: 'Rencana Masa Depan', dana: 'Alur Danaku' };
+const JUDUL = { beranda: 'Beranda', kasir: 'Kasir Dapoer Abata', celengan: 'Celenganku', emas: 'Tabungan Emas', rencana: 'Rencana Masa Depan', dana: 'Alur Danaku', panduan: 'Panduan' };
 function gelembung(n) {
   let h = '<div class="gelembung" aria-hidden="true">';
   for (let i = 0; i < n; i++) {
@@ -880,7 +1163,7 @@ function tandaiMenu() {
 }
 function tampilkan(v) {
   tampilan = v;
-  ['beranda','kasir','celengan','emas','rencana','dana'].forEach(x => $('#v-' + x).hidden = x !== v);
+  ['beranda','kasir','celengan','emas','rencana','dana','panduan'].forEach(x => $('#v-' + x).hidden = x !== v);
 }
 function tutupMenu() { $('#samping').classList.remove('buka'); $('#tirai').classList.remove('buka'); }
 function buka(v) {
@@ -905,6 +1188,28 @@ function muatUlang() {
   if (tampilan === 'rencana') muatRencana();
   if (tampilan === 'dana') muatDana();
 }
+
+/* ================= PANDUAN ================= */
+(function () {
+  const v = document.getElementById('v-panduan');
+  if (!v) return;
+  v.addEventListener('click', e => {
+    const t = e.target.closest('[data-pd]');
+    if (t) { const el = document.getElementById(t.dataset.pd); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (e.target.closest('[data-pd-atas]')) document.getElementById('pd-daftar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const cari = document.getElementById('pd-cari'), info = document.getElementById('pd-info');
+  cari.addEventListener('input', () => {
+    const q = cari.value.trim().toLowerCase();
+    let n = 0;
+    v.querySelectorAll('.pd-bab:not(#pd-daftar)').forEach(b => {
+      const cocok = !q || b.textContent.toLowerCase().indexOf(q) >= 0;
+      b.hidden = !cocok; if (cocok) n++;
+      const t = v.querySelector('[data-pd="' + b.id + '"]'); if (t) t.hidden = !cocok;
+    });
+    info.textContent = q ? (n ? n + ' bagian memuat "' + cari.value.trim() + '".' : 'Tidak ada bagian yang memuat "' + cari.value.trim() + '".') : '';
+  });
+})();
 
 /* ================= BERANDA ================= */
 const IKON = {
