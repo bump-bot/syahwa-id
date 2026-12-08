@@ -388,6 +388,7 @@ button.unit-kartu:hover{background:#fff}
     <div class="sub-menu" id="sub-kasir">
       <button data-k2="dash">Dashboard</button>
       <button data-k2="trx">Transaksi</button>
+      <button data-k2="psn">Pesanan catering</button>
       <button data-k2="menu">Daftar menu</button>
       <button data-k2="prod">Produksi</button>
       <button data-k2="bel">Belanja</button>
@@ -404,7 +405,7 @@ button.unit-kartu:hover{background:#fff}
     <a class="menu-item" id="link-emas" href="#" target="_blank" rel="noopener"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19l3-7h8l3 7z"/><path d="M8 12l3-7h8l3 7h-6"/></svg></span><span class="teks"><b>Spreadsheet emas</b><small>Data asli tabungan emas</small></span></a>
     <button class="menu-item" id="btn-keluar"><span class="ikon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/></svg></span><span class="teks"><b>Keluar</b><small>Kunci aplikasi</small></span></button>
   </nav>
-  <p class="versi">Syahwa.id versi 07.12.2026-9</p>
+  <p class="versi">Syahwa.id versi 07.12.2026-10</p>
 </aside>
 <div class="tirai" id="tirai"></div>
 <div class="utama">
@@ -432,6 +433,7 @@ button.unit-kartu:hover{background:#fff}
     <div class="subnav" id="subnav-kasir">
       <button data-k="dash" aria-current="page">Dashboard</button>
       <button data-k="trx">Transaksi</button>
+      <button data-k="psn">Pesanan</button>
       <button data-k="menu">Daftar menu</button>
       <button data-k="prod">Produksi</button>
       <button data-k="bel">Belanja</button>
@@ -470,6 +472,9 @@ button.unit-kartu:hover{background:#fff}
             <label class="f">Metode bayar
               <select id="krj-metode"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select>
             </label>
+            <label class="f">Uang diterima di
+              <select id="krj-akun" data-akun="tunai"></select>
+            </label>
             <div id="wadah-bayar" class="tumpuk" style="gap:8px">
               <label class="f">Uang diterima<input id="krj-bayar" type="number" min="0" step="any" inputmode="numeric"></label>
               <div class="chips" id="cepat-bayar"></div>
@@ -483,6 +488,24 @@ button.unit-kartu:hover{background:#fff}
       <h2 class="judul-seksi">Riwayat transaksi di tanggal ini</h2>
       <p class="redup kecil" style="margin:-6px 0 12px">Salah input? Tekan Hapus. Transaksi yang dihapus tidak dihitung lagi sebagai pendapatan, dan porsinya kembali ke sisa menu.</p>
       <div id="riwayat-pos"></div>
+    </div>
+
+    <div id="k-psn" class="tumpuk" hidden>
+      <div class="kartu tumpuk">
+        <h2 id="judul-f-psn">Pesanan baru</h2>
+        <form class="isian" id="f-psn">
+          <input type="hidden" name="id">
+          <label class="f">Nama pelanggan<input name="pelanggan" placeholder="mis. Bu Ani, Masjid Al-Ikhlas" required></label>
+          <label class="f">Tanggal acara<input name="tglAcara" type="date" required></label>
+          <label class="f">Menu (opsional)<select id="psn-menu"><option value="">Pilih untuk isi harga otomatis</option></select></label>
+          <label class="f">Jumlah porsi<input name="porsi" type="number" min="0" inputmode="numeric"></label>
+          <label class="f">Nilai pesanan (Rp)<input name="nilai" type="number" min="0" step="any" inputmode="numeric" required></label>
+          <label class="f">Catatan<input name="catatan" placeholder="mis. Antar jam 10 pagi"></label>
+          <button class="tombol">Simpan pesanan</button>
+          <button type="button" class="tombol kedua" id="btn-batal-psn" hidden>Batal ubah</button>
+        </form>
+      </div>
+      <div id="isi-psn" class="tumpuk"></div>
     </div>
 
     <div id="k-menu" class="tumpuk" hidden>
@@ -526,6 +549,9 @@ button.unit-kartu:hover{background:#fff}
           <label class="f">Satuan<input name="satuan" placeholder="kg, ikat, pcs"></label>
           <label class="f">Harga satuan<input name="harga" type="number" min="0" step="any" inputmode="numeric" required></label>
           <label class="f">Catatan<input name="catatan"></label>
+          <label class="f">Uang diambil dari<select name="akun" data-akun="tunai"></select></label>
+          <label class="f">Untuk pesanan<select name="pesanan" id="bel-pesanan"><option value="">Bukan untuk pesanan (belanja harian)</option></select></label>
+          <p class="lebar redup kecil">Belanja untuk pesanan catering dihitung ke laba saat pesanannya lunas atau selesai, bersama pembayarannya.</p>
           <button class="tombol">Simpan belanja</button>
         </form>
       </div>
@@ -611,6 +637,7 @@ button.unit-kartu:hover{background:#fff}
         <label class="f">Berat (gram)<input name="gram" type="number" min="0" step="any" inputmode="decimal" required></label>
         <label class="f">Harga per gram (Rp)<input name="hargaGram" type="number" min="0" step="any" inputmode="numeric" required></label>
         <label class="f">Tujuan<select name="tujuan" id="emas-tujuan" required></select></label>
+        <label class="f">Uang dari<select name="akun" data-akun="bank"></select></label>
         <p class="lebar redup" id="emas-total">Total harga beli: Rp0</p>
         <button class="tombol">Simpan pembelian</button>
       </form>
@@ -678,12 +705,30 @@ button.unit-kartu:hover{background:#fff}
   </form>
 </dialog>
 
+<dialog id="dlg-bayar" aria-labelledby="bayar-judul">
+  <form class="dialog-isi" id="f-bayar">
+    <h2 id="bayar-judul">Terima pembayaran</h2>
+    <p class="redup" id="bayar-info"></p>
+    <label class="f">Jenis
+      <select name="ket"><option>DP</option><option>Pelunasan</option><option>Pembayaran</option></select>
+    </label>
+    <label class="f">Jumlah (Rp)<input name="jumlah" type="number" min="1" step="any" inputmode="numeric" required></label>
+    <label class="f">Tanggal<input name="tgl" type="date" required></label>
+    <label class="f">Uang masuk ke<select name="akun" data-akun="bank"></select></label>
+    <div class="dialog-aksi">
+      <button class="tombol">Simpan pembayaran</button>
+      <button class="tombol kedua" type="button" id="btn-bayar-batal">Batal</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="dlg-jual" aria-labelledby="jual-judul">
   <form class="dialog-isi" id="f-jual">
     <h2 id="jual-judul">Tandai emas terjual</h2>
     <p class="redup" id="jual-info"></p>
     <label class="f">Tanggal terjual<input name="tgl" type="date" required></label>
     <label class="f">Harga terjual (Rp)<input name="harga" type="number" min="0" step="any" inputmode="numeric" required></label>
+    <label class="f">Uang masuk ke<select name="akun" data-akun="bank"></select></label>
     <div class="dialog-aksi">
       <button class="tombol">Simpan</button>
       <button class="tombol kedua" type="button" id="btn-jual-batal">Batal</button>
@@ -917,6 +962,8 @@ async function muatBeranda() {
     '<dl><dt>Penjualan</dt><dd>' + rp(u.penjualan) + '</dd><dt>Belanja</dt><dd>' + rp(u.pengeluaran) + '</dd></dl></button>').join('');
 
   $('#isi-beranda').innerHTML =
+    (h.saldo && h.saldo.length ? '<h2 class="judul-seksi">Saldo saat ini</h2><div class="stat-grid">' +
+      h.saldo.map(x => '<button class="stat" data-ke="celengan" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><div class="l">' + esc(x.nama) + (x.lokasi && x.lokasi !== x.nama ? ', ' + esc(x.lokasi) : '') + '</div><div class="v' + (x.nilai < 0 ? ' negatif' : '') + '">' + rp(x.nilai) + '</div><div class="s">' + esc(x.jenis) + ', otomatis</div></button>').join('') + '</div>' : '') +
     '<h2 class="judul-seksi">Perlu perhatian</h2><div class="saran">' + saranHTML(h.saran) + '</div>' +
     '<h2 class="judul-seksi">Pantauan usaha</h2>' +
     '<div class="dua-kolom">' + kartuUnit + '</div>' +
@@ -959,9 +1006,9 @@ function pasangUnit() {
 function pilihSubKasir(k) {
   subKasir = k;
   $$('#subnav-kasir [data-k]').forEach(x => { if (x.dataset.k === k) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
-  ['dash','trx','menu','prod','bel','tl'].forEach(x => $('#k-' + x).hidden = x !== k);
+  ['dash','trx','psn','menu','prod','bel','tl'].forEach(x => $('#k-' + x).hidden = x !== k);
   if (k !== 'dash' && unit === 'Semua') {
-    unit = INIT.units[0];
+    unit = (k === 'psn' && INIT.units.find(u => /catering/i.test(u))) || INIT.units[0];
     $$('#chip-unit [data-u]').forEach(x => x.setAttribute('aria-pressed', x.dataset.u === unit));
   }
   tandaiMenu();
@@ -974,27 +1021,33 @@ function cekUnit() {
 }
 
 async function muatKasir() {
-  const JUDUL_K = { dash: 'Dashboard kasir', trx: 'Transaksi', menu: 'Daftar menu', prod: 'Produksi', bel: 'Belanja', tl: 'Porsi tidak laku' };
+  const JUDUL_K = { dash: 'Dashboard kasir', trx: 'Transaksi', psn: 'Pesanan catering', menu: 'Daftar menu', prod: 'Produksi', bel: 'Belanja', tl: 'Porsi tidak laku' };
   $('#judul-kasir').textContent = JUDUL_K[subKasir];
   $('#alamat-kasir').textContent = INIT.usaha + ' · ' + (unit === 'Semua' ? 'Semua unit' : unit);
   if (subKasir === 'dash') return muatKDash();
   if (subKasir === 'trx') return muatPOS();
   if (subKasir === 'menu') return muatDaftarMenu();
+  if (subKasir === 'psn') return muatPesanan();
   if (subKasir === 'prod' || subKasir === 'tl') muatDaftar();
   const kunci = subKasir;
   const r = rentang(kunci);
   const box = $('#isi-' + kunci);
   box.innerHTML = '<p class="memuat">Memuat…</p>';
-  const k = await panggil('getKasir', r.from, r.to, unit);
+  const [k, psn] = await Promise.all([panggil('getKasir', r.from, r.to, unit), kunci === 'bel' ? panggil('getPesanan', unit) : Promise.resolve(null)]);
   isiDatalist(k);
+  if (psn) isiPilihanPesanan(psn.list);
   if (kunci === 'prod') {
     box.innerHTML = '<h3 style="margin-bottom:10px">Produksi ' + ketRentang(kunci) + ': ' + num(k.produksi) + ' porsi</h3>' + tabel(
       [{t:'Tanggal'},{t:'Unit'},{t:'Menu'},{t:'Harga',n:1},{t:'Porsi',n:1},{t:''}],
       k.menu.map(x => [tglIndo(x.tgl), esc(x.unit), esc(x.nama), rp(x.harga), num(x.qty), tombolHapus('K_Menu', x.id, x.nama)]));
   } else if (kunci === 'bel') {
-    box.innerHTML = '<h3 style="margin-bottom:10px">Belanja ' + ketRentang(kunci) + ': ' + rp(k.pengeluaran) + '</h3>' + tabel(
-      [{t:'Tanggal'},{t:'Unit'},{t:'Barang'},{t:'Qty',n:1},{t:'Harga',n:1},{t:'Total',n:1},{t:'Catatan'},{t:''}],
-      k.belanja.map(x => [tglIndo(x.tgl), esc(x.unit), esc(x.nama), num(x.qty) + ' ' + esc(x.satuan), rp(x.harga), rp(x.total), esc(x.catatan), tombolHapus('K_Belanja', x.id, x.nama)]));
+    const semua = (k.belanjaMenunggu || []).map(x => Object.assign({ menunggu: true }, x)).concat(k.belanja);
+    box.innerHTML = '<h3 style="margin-bottom:10px">Belanja ' + ketRentang(kunci) + ': ' + rp(k.pengeluaran) + '</h3>' +
+      ((k.belanjaMenunggu || []).length ? '<p class="redup kecil" style="margin:-4px 0 10px">Ditambah ' + rp(k.belanjaMenunggu.reduce((a, x) => a + x.total, 0)) + ' untuk pesanan yang belum selesai.</p>' : '') + tabel(
+      [{t:'Tanggal'},{t:'Unit'},{t:'Barang'},{t:'Qty',n:1},{t:'Harga',n:1},{t:'Total',n:1},{t:'Uang dari'},{t:'Catatan'},{t:''}],
+      semua.map(x => [tglIndo(x.tglBelanja || x.tgl), esc(x.unit),
+        esc(x.nama) + (x.namaPesanan ? ' <span class="lencana' + (x.menunggu ? ' emas' : '') + '">Pesanan ' + esc(x.namaPesanan) + (x.menunggu ? ', menunggu selesai' : '') + '</span>' : ''),
+        num(x.qty) + ' ' + esc(x.satuan), rp(x.harga), rp(x.total), esc(namaAkun(x.akun)), esc(x.catatan), tombolHapus('K_Belanja', x.id, x.nama)]));
   } else if (kunci === 'tl') {
     box.innerHTML = '<h3 style="margin-bottom:10px">Tidak laku ' + ketRentang(kunci) + ': ' + num(k.tidakLaku) + ' porsi, senilai ' + rp(k.nilaiTidakLaku) + '</h3>' + tabel(
       [{t:'Tanggal'},{t:'Unit'},{t:'Menu'},{t:'Harga',n:1},{t:'Porsi',n:1},{t:'Nilai',n:1},{t:''}],
@@ -1079,15 +1132,43 @@ async function muatKDash() {
   pasangAksiTransaksi(box, k.transaksi, muatKDash);
 }
 
+/* ---------- Sumber dana: Uang Tunai & Tabungan Bank di Celenganku ---------- */
+function namaAkun(id) {
+  if (!id) return '';
+  const a = (INIT.akun || []).find(x => x.id === id);
+  return a ? a.label : 'Simpanan terhapus';
+}
+function pilihAkunBawaan(sel) {
+  const daftar = INIT.akun || [], mau = sel.dataset.akun;
+  const cocok = daftar.find(a => mau === 'bank' ? /bank/i.test(a.jenis) : /tunai/i.test(a.jenis)) || daftar[0];
+  sel.value = cocok ? cocok.id : '';
+}
+function segarkanAkun(daftar) {
+  if (daftar) INIT.akun = daftar;
+  const opsi = (INIT.akun || []).map(a => '<option value="' + esc(a.id) + '">' + esc(a.label) + '</option>').join('');
+  $$('select[data-akun]').forEach(sel => {
+    const lama = sel.value;
+    sel.innerHTML = opsi + '<option value="">Tidak mengubah saldo</option>';
+    // Pilihan yang diganti sendiri oleh pengguna dipertahankan; selain itu selalu kembali ke bawaan (Cash/BSI)
+    if (sel.dataset.manual && [...sel.options].some(o => o.value === lama)) sel.value = lama;
+    else pilihAkunBawaan(sel);
+    if (!sel.dataset.dipantau) { sel.dataset.dipantau = '1'; sel.addEventListener('change', () => { sel.dataset.manual = '1'; }); }
+  });
+}
+
 /* ---------- riwayat transaksi (dipakai di Dashboard & Transaksi) ---------- */
 function tabelTransaksi(list, kosong) {
   return tabel(
     [{t:'No'},{t:'Waktu'},{t:'Unit'},{t:'Item'},{t:'Total',n:1},{t:'Bayar'},{t:''}],
-    list.map((x, i) => [esc(x.no), tglIndo(x.tgl) + ' ' + x.jam, esc(x.unit), x.items.map(it => esc(it.nama) + ' ×' + it.qty).join(', '), rp(x.total), esc(x.metode),
-      '<div class="aksi-baris"><button class="tombol kedua kecil" data-struk="' + i + '">Struk</button><button class="tombol hapus kecil" data-hapus-trx="' + i + '">Hapus</button></div>']),
+    list.map((x, i) => [x.pesanan ? '<span class="lencana emas">Pesanan</span>' : esc(x.no), tglIndo(x.tgl) + ' ' + x.jam, esc(x.unit),
+      x.pesanan ? esc(x.items[0].nama) + ', ' + num(x.items[0].qty) + ' porsi' : x.items.map(it => esc(it.nama) + ' ×' + it.qty).join(', '), rp(x.total),
+      esc(x.metode) + (x.akun ? '<div class="redup kecil">ke ' + esc(namaAkun(x.akun)) + '</div>' : ''),
+      x.pesanan ? '<div class="aksi-baris"><button class="tombol kedua kecil" data-ke-psn="1">Lihat pesanan</button></div>'
+        : '<div class="aksi-baris"><button class="tombol kedua kecil" data-struk="' + i + '">Struk</button><button class="tombol hapus kecil" data-hapus-trx="' + i + '">Hapus</button></div>']),
     kosong);
 }
 function pasangAksiTransaksi(box, list, sesudahHapus) {
+  box.querySelectorAll('[data-ke-psn]').forEach(b => b.addEventListener('click', () => pilihSubKasir('psn')));
   box.querySelectorAll('[data-struk]').forEach(b => b.addEventListener('click', () => {
     const x = list[+b.dataset.struk];
     tampilStruk(Object.assign({}, x, { usaha: INIT.usaha, alamat: INIT.alamat, catatan: INIT.catatanStruk }), 'Cetak ulang struk');
@@ -1101,6 +1182,131 @@ function pasangAksiTransaksi(box, list, sesudahHapus) {
     catch (_) { b.disabled = false; b.textContent = 'Hapus'; }
   }));
 }
+
+/* ---------- Pesanan catering ---------- */
+let PSN = [];
+function isiPilihanPesanan(list) {
+  PSN = list;
+  const sel = $('#bel-pesanan'), lama = sel.value;
+  sel.innerHTML = '<option value="">Bukan untuk pesanan (belanja harian)</option>' +
+    list.filter(p => !p.selesai).map(p => '<option value="' + esc(p.id) + '">' + esc(p.pelanggan) + ', ' + tglIndo(p.tglAcara) + '</option>').join('');
+  if (lama && [...sel.options].some(o => o.value === lama)) sel.value = lama;
+}
+const WARNA_STATUS = { Berjalan: 'abu', Lunas: '', Selesai: '', Batal: 'emas' };
+function kartuPesanan(p, i) {
+  const ringkas = arr => arr.length ? arr.map(x => rp(x.nilai) + ' ' + (x.akun === 'Tidak dicatat' ? '(sumber tidak dicatat)' : 'dari ' + esc(x.akun))).join(', ') : '';
+  const ke = arr => arr.length ? arr.map(x => rp(x.nilai) + (x.akun === 'Tidak dicatat' ? '' : ' ke ' + esc(x.akun))).join(', ') : '';
+  let hasil;
+  if (p.selesai) {
+    hasil = '<div class="peta-total" style="flex-direction:column;align-items:stretch;gap:4px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span>' +
+      (p.laba >= 0 ? 'Laba pesanan' : 'Rugi pesanan') + '</span><b>' + rp(p.laba) + '</b></div>' +
+      '<span style="font-size:13px">Modal ' + rp(p.modalKembali) + ' sudah kembali' + (p.laba > 0 ? ', laba ' + rp(p.laba) + ' masuk ke Alur Danaku sebagai keuntungan usaha' : '') + '.</span></div>';
+  } else {
+    hasil = '<div class="peta-cek"><span>Laba dihitung saat pesanan lunas. Sementara: dibayar ' + rp(p.dibayar) + ', modal ' + rp(p.modal) + '.</span></div>';
+  }
+  const rinci = p.belanja.map(x => '<div class="peta-baris"><span class="nama">Belanja ' + esc(x.nama) + '</span><span class="nilai negatif">-' + rp(x.total) + '</span><span class="rinci">' + tglIndo(x.tgl) + ', dari ' + esc(x.akunLabel) + '</span>' +
+      '<span style="grid-column:2">' + tombolHapus('K_Belanja', x.id, x.nama) + '</span></div>').join('') +
+    p.bayar.map(x => '<div class="peta-baris"><span class="nama">' + esc(x.ket || 'Pembayaran') + '</span><span class="nilai">+' + rp(x.jumlah) + '</span><span class="rinci">' + tglIndo(x.tgl) + ', ke ' + esc(x.akunLabel) + '</span>' +
+      '<span style="grid-column:2">' + tombolHapus('P_Bayar', x.id, (x.ket || 'pembayaran') + ' ' + rp(x.jumlah)) + '</span></div>').join('');
+  return '<div class="kartu unit-kartu">' +
+    '<div class="atas"><span class="ikon-bulat">' + ik('kasir', 20) + '</span><div style="flex:1;min-width:0"><h3>' + esc(p.pelanggan) + '</h3>' +
+      '<span class="redup kecil">' + tglIndo(p.tglAcara) + (p.porsi ? ', ' + num(p.porsi) + ' porsi' : '') + (unit === 'Semua' ? ', ' + esc(p.unit) : '') + (p.catatan ? ', ' + esc(p.catatan) : '') + '</span></div>' +
+      '<span class="lencana ' + WARNA_STATUS[p.status] + '">' + esc(p.status) + '</span></div>' +
+    '<dl><dt>Nilai pesanan</dt><dd>' + rp(p.nilai) + '</dd>' +
+      '<dt>Sudah dibayar</dt><dd>' + rp(p.dibayar) + (p.sisa > 0 && !p.selesai ? ' <span class="redup">(kurang ' + rp(p.sisa) + ')</span>' : '') + '</dd>' +
+      '<dt>Modal belanja</dt><dd>' + rp(p.modal) + '</dd></dl>' +
+    (p.modalDari.length ? '<span class="redup kecil">Modal: ' + ringkas(p.modalDari) + '</span>' : '') +
+    (p.bayarKe.length ? '<span class="redup kecil">Pembayaran: ' + ke(p.bayarKe) + '</span>' : '') +
+    hasil +
+    '<div class="aksi-baris" style="justify-content:flex-start">' +
+      (!p.selesai ? '<button class="tombol kecil" data-psn-bayar="' + i + '">Terima pembayaran</button><button class="tombol kedua kecil" data-psn-belanja="' + i + '">Catat belanja</button>' : '') +
+      (!p.selesai ? '<button class="tombol kedua kecil" data-psn-status="' + i + '" data-status="Selesai">Tandai selesai</button><button class="tombol kedua kecil" data-psn-status="' + i + '" data-status="Batal">Batalkan</button>'
+                  : (p.statusTersimpan !== 'Berjalan' ? '<button class="tombol kedua kecil" data-psn-status="' + i + '" data-status="Berjalan">Buka lagi</button>' : '')) +
+      '<button class="tombol kedua kecil" data-psn-ubah="' + i + '">Ubah</button>' + tombolHapus('P_Pesanan', p.id, 'pesanan ' + p.pelanggan) +
+    '</div>' +
+    (rinci ? '<details><summary class="redup kecil" style="cursor:pointer">Rincian belanja dan pembayaran</summary><div class="peta-grup" style="margin-top:6px">' + rinci + '</div></details>' : '') +
+  '</div>';
+}
+async function muatPesanan() {
+  const box = $('#isi-psn');
+  box.innerHTML = '<p class="memuat">Memuat pesanan…</p>';
+  if (unit !== 'Semua') muatDaftar().then(isiMenuPesanan);
+  const r = await panggil('getPesanan', unit);
+  segarkanAkun(r.akun);
+  PSN = r.list;
+  const jalan = PSN.filter(p => !p.selesai), beres = PSN.filter(p => p.selesai);
+  const piutang = jalan.reduce((a, p) => a + p.sisa, 0), modalJalan = jalan.reduce((a, p) => a + p.modal, 0);
+  box.innerHTML =
+    '<div class="stat-grid">' +
+      stat('Pesanan berjalan', num(jalan.length), jalan.length ? 'Belum dibayar ' + rp(piutang) : '', 'utama') +
+      stat('Modal tertanam', rp(modalJalan), 'Belanja untuk pesanan yang belum selesai') +
+      stat('Laba pesanan selesai', rp(beres.reduce((a, p) => a + p.laba, 0)), num(beres.length) + ' pesanan', 'emas') +
+    '</div>' +
+    (jalan.length ? '<h2 class="judul-seksi">Sedang berjalan</h2><div class="dua-kolom">' + jalan.map(p => kartuPesanan(p, PSN.indexOf(p))).join('') + '</div>' : '<p class="redup">Belum ada pesanan berjalan. Catat pesanan baru di atas.</p>') +
+    (beres.length ? '<h2 class="judul-seksi">Sudah selesai</h2><div class="dua-kolom">' + beres.map(p => kartuPesanan(p, PSN.indexOf(p))).join('') + '</div>' : '');
+  box.querySelectorAll('[data-psn-bayar]').forEach(b => b.addEventListener('click', () => bukaBayar(PSN[+b.dataset.psnBayar])));
+  box.querySelectorAll('[data-psn-belanja]').forEach(b => b.addEventListener('click', () => {
+    const p = PSN[+b.dataset.psnBelanja];
+    if (unit !== p.unit) { unit = p.unit; $$('#chip-unit [data-u]').forEach(x => x.setAttribute('aria-pressed', x.dataset.u === unit)); }
+    pilihSubKasir('bel');
+    setTimeout(() => { const sel = $('#bel-pesanan'); if ([...sel.options].some(o => o.value === p.id)) sel.value = p.id; $('#f-bel').elements.nama.focus(); }, 900);
+  }));
+  box.querySelectorAll('[data-psn-status]').forEach(b => b.addEventListener('click', async () => {
+    const p = PSN[+b.dataset.psnStatus], st = b.dataset.status;
+    const tanya = st === 'Selesai' ? 'Tandai pesanan ' + p.pelanggan + ' selesai? Laba dihitung dari yang sudah dibayar (' + rp(p.dibayar) + ') dikurangi modal (' + rp(p.modal) + ').'
+      : st === 'Batal' ? 'Batalkan pesanan ' + p.pelanggan + '? Modal yang sudah dibelanjakan tetap dihitung sebagai biaya, dan uang yang sudah dibayar tetap dihitung sebagai pemasukan.'
+      : 'Buka lagi pesanan ' + p.pelanggan + '? Labanya tidak dihitung sampai pesanan lunas atau selesai lagi.';
+    if (!confirm(tanya)) return;
+    b.disabled = true;
+    try { await panggil('statusPesanan', { id: p.id, status: st, tgl: INIT.today }); toast('Status pesanan diperbarui.'); muatPesanan(); } catch (_) { b.disabled = false; }
+  }));
+  box.querySelectorAll('[data-psn-ubah]').forEach(b => b.addEventListener('click', () => {
+    const p = PSN[+b.dataset.psnUbah], f = $('#f-psn');
+    f.elements.id.value = p.id; f.elements.pelanggan.value = p.pelanggan; f.elements.tglAcara.value = p.tglAcara;
+    f.elements.porsi.value = p.porsi || ''; f.elements.nilai.value = p.nilai || ''; f.elements.catatan.value = p.catatan || '';
+    $('#judul-f-psn').textContent = 'Ubah pesanan: ' + p.pelanggan; $('#btn-batal-psn').hidden = false;
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+}
+function isiMenuPesanan() {
+  const sel = $('#psn-menu');
+  sel.innerHTML = '<option value="">Pilih untuk isi harga otomatis</option>' + DAFTAR.filter(x => x.aktif).map(x => '<option value="' + esc(x.nama) + '">' + esc(x.nama) + ' (' + rp(x.harga) + ')</option>').join('');
+}
+function hitungNilaiPesanan() {
+  const f = $('#f-psn'), h = HARGA_MENU[$('#psn-menu').value];
+  if (h !== undefined && +f.elements.porsi.value) f.elements.nilai.value = h * +f.elements.porsi.value;
+}
+$('#psn-menu').addEventListener('change', hitungNilaiPesanan);
+$('#f-psn').elements.porsi.addEventListener('input', hitungNilaiPesanan);
+function resetFormPsn() { const f = $('#f-psn'); f.reset(); f.elements.id.value = ''; $('#judul-f-psn').textContent = 'Pesanan baru'; $('#btn-batal-psn').hidden = true; }
+$('#btn-batal-psn').addEventListener('click', resetFormPsn);
+$('#f-psn').dataset.butuhUnit = '1';
+pasangForm('#f-psn', 'savePesanan', () => { resetFormPsn(); muatPesanan(); });
+let BAYAR = null;
+function bukaBayar(p) {
+  BAYAR = p;
+  const f = $('#f-bayar'); f.reset();
+  f.elements.tgl.value = INIT.today;
+  f.elements.jumlah.value = p.sisa || '';
+  f.elements.ket.value = p.dibayar > 0 ? 'Pelunasan' : 'DP';
+  segarkanAkun(); pilihAkunBawaan(f.elements.akun);
+  $('#bayar-judul').textContent = 'Terima pembayaran: ' + p.pelanggan;
+  $('#bayar-info').textContent = 'Nilai pesanan ' + rp(p.nilai) + ', sudah dibayar ' + rp(p.dibayar) + ', kurang ' + rp(p.sisa) + '.';
+  $('#dlg-bayar').showModal();
+}
+$('#btn-bayar-batal').addEventListener('click', () => $('#dlg-bayar').close());
+$('#f-bayar').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target, btn = f.querySelector('button:not([type="button"])');
+  btn.disabled = true;
+  try {
+    await panggil('bayarPesanan', { pesanan: BAYAR.id, tgl: f.elements.tgl.value, jumlah: f.elements.jumlah.value, akun: f.elements.akun.value, ket: f.elements.ket.value });
+    $('#dlg-bayar').close();
+    const lunas = (+f.elements.jumlah.value + BAYAR.dibayar) >= BAYAR.nilai && BAYAR.nilai > 0;
+    toast(lunas ? 'Pesanan ' + BAYAR.pelanggan + ' lunas. Labanya sudah masuk ke Alur Danaku.' : 'Pembayaran tersimpan.');
+    muatPesanan();
+  } finally { btn.disabled = false; }
+});
 
 /* ---------- POS ---------- */
 let keranjang = [], MENU_HARI = [];
@@ -1193,7 +1399,11 @@ $('#krj-list').addEventListener('change', e => {
 });
 $('#cepat-bayar').addEventListener('click', e => { const c = e.target.closest('[data-cepat]'); if (c) { $('#krj-bayar').value = c.dataset.cepat; hitungKembali(); } });
 $('#krj-bayar').addEventListener('input', hitungKembali);
-$('#krj-metode').addEventListener('change', () => { $('#wadah-bayar').hidden = $('#krj-metode').value !== 'Tunai'; hitungKembali(); });
+$('#krj-metode').addEventListener('change', () => {
+  $('#wadah-bayar').hidden = $('#krj-metode').value !== 'Tunai';
+  const sel = $('#krj-akun'); sel.dataset.akun = $('#krj-metode').value === 'Tunai' ? 'tunai' : 'bank'; delete sel.dataset.manual; pilihAkunBawaan(sel);
+  hitungKembali();
+});
 function hitungKembali() {
   const t = totalKrj(), b = +$('#krj-bayar').value || 0;
   const kembali = b - t;
@@ -1214,7 +1424,7 @@ $('#btn-bayar').addEventListener('click', async () => {
   if (metode === 'Tunai' && (+$('#krj-bayar').value || 0) < totalKrj()) { toast('Isi uang yang diterima, minimal ' + rp(totalKrj()) + '.', true); return; }
   const btn = $('#btn-bayar'); btn.disabled = true; btn.textContent = 'Menyimpan…';
   try {
-    const s = await panggil('saveTransaksi', { tgl: $('#pos-tgl').value, unit, items: keranjang, bayar: $('#krj-bayar').value, metode });
+    const s = await panggil('saveTransaksi', { tgl: $('#pos-tgl').value, unit, items: keranjang, bayar: $('#krj-bayar').value, metode, akun: $('#krj-akun').value });
     keranjang = []; $('#krj-bayar').value = '';
     tampilStruk(s, 'Transaksi tersimpan');
     muatPOS();
@@ -1399,6 +1609,7 @@ function pasangForm(id, fn, sesudah) {
       toast('Tersimpan.');
       const tgl = f.elements.tgl ? f.elements.tgl.value : null;
       f.reset(); if (f.elements.tgl) f.elements.tgl.value = tgl || INIT.today;
+      f.querySelectorAll('select[data-akun]').forEach(sel => { delete sel.dataset.manual; pilihAkunBawaan(sel); });
       if (sesudah) sesudah(); else muatUlang();
     } finally { btn.disabled = false; btn.textContent = lama; }
   });
@@ -1408,6 +1619,10 @@ pasangForm('#f-dm', 'saveDaftarMenu', () => { resetFormDM(); muatDaftarMenu(); }
 $('#btn-batal-dm').addEventListener('click', resetFormDM);
 pasangForm('#f-prod', 'saveMenu');
 pasangForm('#f-bel', 'saveBelanja');
+$('#bel-pesanan').addEventListener('change', e => {
+  const p = PSN.find(x => x.id === e.target.value);
+  if (p && p.unit !== unit) toast('Belanja ini akan dicatat untuk unit ' + p.unit + ', sesuai pesanannya.');
+});
 pasangForm('#f-tl', 'saveTidakLaku');
 $('#f-tl').elements.nama.addEventListener('change', e => { const h = HARGA_MENU[e.target.value]; if (h) $('#f-tl').elements.harga.value = h; });
 $('#f-prod').elements.nama.addEventListener('change', e => { const h = HARGA_MENU[e.target.value]; if (h !== undefined) $('#f-prod').elements.harga.value = h; });
@@ -1416,7 +1631,7 @@ $('#f-prod').elements.nama.addEventListener('change', e => { const h = HARGA_MEN
 let CEL = null;
 async function muatCelengan(segar) {
   const c = await panggil('getCelengan', !!segar);
-  CEL = c; aturAlurCel(true);
+  CEL = c; aturAlurCel(true); segarkanAkun(c.akun);
   const e = c.emas;
   const jenis = ['Uang Tunai', 'Tabungan Bank', 'Aset', 'Lainnya'].filter(j => c.per[j]);
   $('#isi-celengan').innerHTML =
@@ -1434,16 +1649,41 @@ async function muatCelengan(segar) {
     '</div>' +
     '<div class="tumpuk"><h2>Daftar simpanan</h2>' + tabel(
       [{t:'Jenis'},{t:'Nama'},{t:'Disimpan di'},{t:'Nilai',n:1},{t:'Per tanggal'},{t:''},{t:''}],
-      c.items.map((x, i) => [esc(x.jenis), esc(x.nama) + (x.rencana ? ' <span class="lencana">Rencana: ' + esc(x.rencana) + '</span>' : '') + (x.catatan ? '<div class="redup kecil">' + esc(x.catatan) + '</div>' : ''), esc(x.lokasi), rp(x.nilai), tglIndo(x.tgl),
-        '<button class="tombol kedua kecil" data-ubah="' + i + '">Ubah nilai</button>', tombolHapus('C_Celengan', x.id, x.nama)]),
-      'Belum ada simpanan. Tambahkan di bawah.') + '</div>';
+      c.items.map((x, i) => [esc(x.jenis), esc(x.nama) + (x.rencana ? ' <span class="lencana">Rencana: ' + esc(x.rencana) + '</span>' : '') + (x.catatan ? '<div class="redup kecil">' + esc(x.catatan) + '</div>' : '') +
+          (x.akun && x.jumlahGerak ? '<details><summary class="redup kecil" style="cursor:pointer">' + x.jumlahGerak + ' pergerakan sejak ' + tglIndo(x.tgl) + '</summary><div class="peta-grup">' +
+            x.gerak.map(m => '<div class="peta-baris"><span class="nama" style="font-weight:500">' + esc(m.ket) + '</span><span class="nilai' + (m.jumlah < 0 ? ' negatif' : '') + '">' + (m.jumlah > 0 ? '+' : '') + rp(m.jumlah) + '</span><span class="rinci">' + tglIndo(m.tgl) + '</span></div>').join('') + '</div></details>' : ''),
+        esc(x.lokasi), rp(x.nilai) + (x.akun ? '<div><span class="lencana">Saldo otomatis</span></div>' : ''), tglIndo(x.tgl),
+        '<button class="tombol kedua kecil" data-ubah="' + i + '">' + (x.akun ? 'Samakan saldo' : 'Ubah nilai') + '</button>', tombolHapus('C_Celengan', x.id, x.nama)]),
+      'Belum ada simpanan. Tambahkan di bawah.') + '</div>' +
+    (c.akun.length >= 2 ? '<div class="kartu tumpuk"><div><h2>Pindah dana</h2><p class="redup kecil">Misalnya tarik tunai dari BSI ke dompet, atau setor uang tunai ke rekening.</p></div>' +
+      '<form class="isian" id="f-pindah">' +
+        '<label class="f">Dari<select name="dari" data-akun="bank"></select></label>' +
+        '<label class="f">Ke<select name="ke" data-akun="tunai"></select></label>' +
+        '<label class="f">Jumlah (Rp)<input name="jumlah" type="number" min="1" step="any" inputmode="numeric" required></label>' +
+        '<label class="f">Tanggal<input name="tgl" type="date" value="' + INIT.today + '" required></label>' +
+        '<label class="f">Catatan<input name="catatan" placeholder="mis. Tarik tunai"></label>' +
+        '<button class="tombol kedua">Pindahkan</button></form></div>' : '') +
+    (c.akun.length ? '<p class="redup kecil">Saldo <b>Uang Tunai</b> dan <b>Tabungan Bank</b> berubah otomatis dari belanja, penjualan, pembayaran pesanan, catatan Alur Danaku, pindah dana, dan beli atau jual emas. Kalau angkanya berbeda dengan isi dompet atau rekening, tekan <b>Samakan saldo</b> lalu isi saldo sebenarnya.</p>' : '');
   $('#ke-emas').addEventListener('click', () => buka('emas'));
+  if ($('#f-pindah')) {
+    segarkanAkun();
+    $('#f-pindah').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const f = ev.target, btn = f.querySelector('button');
+      btn.disabled = true;
+      try {
+        await panggil('pindahDana', Object.fromEntries(new FormData(f).entries()));
+        toast('Dana dipindahkan.'); muatCelengan();
+      } finally { btn.disabled = false; }
+    });
+  }
   $$('#isi-celengan [data-ubah]').forEach(b => b.addEventListener('click', () => {
     const x = CEL.items[+b.dataset.ubah], f = $('#f-cel');
     f.elements.id.value = x.id; f.elements.jenis.value = x.jenis; f.elements.nama.value = x.nama; f.elements.lokasi.value = x.lokasi;
     f.elements.rencana.value = x.rencana || '';
     f.elements.nilai.value = x.nilai; f.elements.tgl.value = INIT.today; f.elements.catatan.value = x.catatan;
     f.dataset.nilaiLama = x.nilai; aturAlurCel(true);
+    if (x.akun) { f.elements.alur.value = ''; aturAlurCel(false); }
     $('#judul-f-cel').textContent = 'Ubah simpanan: ' + x.nama; $('#btn-batal-cel').hidden = false;
     f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.elements.nilai.focus();
   }));
@@ -1542,7 +1782,7 @@ $('#f-jual').addEventListener('submit', async ev => {
   const f = ev.target, btn = f.querySelector('button:not([type="button"])');
   btn.disabled = true;
   try {
-    await panggil('jualEmas', { baris: JUAL.baris, idProduk: JUAL.idProduk, tgl: f.elements.tgl.value, harga: f.elements.harga.value });
+    await panggil('jualEmas', { baris: JUAL.baris, idProduk: JUAL.idProduk, tgl: f.elements.tgl.value, harga: f.elements.harga.value, akun: f.elements.akun.value });
     $('#dlg-jual').close(); toast('Emas ditandai terjual.'); muatEmas();
   } finally { btn.disabled = false; }
 });
@@ -1729,6 +1969,7 @@ async function muatDana() {
         '<label class="f">Jenis<select name="kategori" id="dana-kat">' + opsiKat('Keluar') + '</select></label>' +
         '<label class="f" id="dana-anak-w" hidden>Nama anak<select name="anak">' + (d.anak.length ? d.anak.map(a => '<option>' + esc(a.nama) + '</option>').join('') : '<option value="">Tambah nama anak dulu</option>') + '</select></label>' +
         '<label class="f">Jumlah (Rp)<input name="jumlah" type="number" min="0" step="any" inputmode="numeric" required></label>' +
+        '<label class="f"><span id="dana-akun-label">Dibayar dari</span><select name="akun" id="dana-akun" data-akun="tunai"></select></label>' +
         '<label class="f">Tanggal<input name="tgl" type="date" value="' + INIT.today + '" required></label>' +
         '<label class="f">Keterangan<input name="ket" placeholder="mis. SPP November"></label>' +
         '<button class="tombol">Simpan</button>' +
@@ -1749,7 +1990,7 @@ async function muatDana() {
     '<div class="tumpuk"><h2>Riwayat</h2>' + tabel(
       [{t:'Tanggal'},{t:'Tipe'},{t:'Jenis'},{t:'Keterangan'},{t:'Jumlah',n:1},{t:''}],
       d.transaksi.map(x => [tglIndo(x.tgl), esc(x.tipe), esc(x.kategori) + (x.anak ? '<div class="redup kecil">' + esc(x.anak) + '</div>' : ''),
-        esc(x.ket) + (x.otomatis === 'emas' ? ' <span class="lencana emas">Otomatis dari aplikasi emas</span>' : ''),
+        esc(x.ket) + (x.otomatis === 'emas' ? ' <span class="lencana emas">Otomatis dari aplikasi emas</span>' : '') + (x.akun ? ' <span class="lencana abu">' + (x.tipe === 'Masuk' ? 'ke ' : 'dari ') + esc(x.akun) + '</span>' : ''),
         '<span class="' + (x.tipe === 'Keluar' ? 'negatif' : '') + '">' + (x.tipe === 'Keluar' ? '-' : '+') + rp(x.jumlah) + '</span>',
         x.otomatis === 'emas' ? '<button class="tombol kedua kecil" data-ke-emas="1">Ubah di Tabungan Emas</button>' : tombolHapus('D_Transaksi', x.id, x.kategori)])) +
       '<p class="redup kecil" style="margin-top:8px">Pembelian dan penjualan emas tercatat otomatis dari aplikasi Tabungan Emas. Tidak perlu dicatat lagi di sini, dan jangan dicatat ulang sebagai Setor Tabungan.' +
@@ -1773,7 +2014,12 @@ async function muatDana() {
   }));
   const tipe = $('#dana-tipe'), kat = $('#dana-kat'), anakW = $('#dana-anak-w');
   const cekAnak = () => anakW.hidden = !/sekolah|anak/i.test(kat.value);
-  tipe.addEventListener('change', () => { kat.innerHTML = opsiKat(tipe.value); cekAnak(); });
+  segarkanAkun();
+  tipe.addEventListener('change', () => {
+    kat.innerHTML = opsiKat(tipe.value); cekAnak();
+    const sel = $('#dana-akun'); sel.dataset.akun = tipe.value === 'Masuk' ? 'bank' : 'tunai'; pilihAkunBawaan(sel);
+    $('#dana-akun-label').textContent = tipe.value === 'Masuk' ? 'Masuk ke' : 'Dibayar dari';
+  });
   kat.addEventListener('change', cekAnak); cekAnak();
   pasangForm('#f-dana', 'saveDana', muatDana);
   pasangForm('#f-kat', 'saveKategori', muatDana);
@@ -1813,6 +2059,7 @@ async function mulai() {
   if (SIAP) { muatUlang(); return; }
   SIAP = true;
   $('#nama-pemilik').textContent = INIT.pemilik;
+  segarkanAkun(INIT.akun);
   $('#avatar').textContent = INIT.pemilik.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'SW';
   $('#logo-bawah').textContent = INIT.usaha;
   $('#link-sheet').href = INIT.sheetUrl;
